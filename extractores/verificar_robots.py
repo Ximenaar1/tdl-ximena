@@ -8,6 +8,7 @@ import requests
 
 from .base import APIS_DOCUMENTADAS, UA
 from .fuentes import NASA, OM_ARCHIVE, OM_FORECAST
+from .osm import OVERPASS
 
 RAIZ = Path(__file__).resolve().parent.parent
 DESTINO = RAIZ / "docs" / "E0" / "evidencia"
@@ -16,7 +17,7 @@ DESTINO = RAIZ / "docs" / "E0" / "evidencia"
 def main():
     DESTINO.mkdir(parents=True, exist_ok=True)
     resumen = [f"Verificacion robots.txt - {datetime.now(timezone.utc).isoformat(timespec='seconds')}", ""]
-    for url in (OM_ARCHIVE, OM_FORECAST, NASA):
+    for url in (OM_ARCHIVE, OM_FORECAST, NASA, OVERPASS):
         p = urlparse(url)
         base = f"{p.scheme}://{p.netloc}"
         try:

@@ -1,0 +1,45 @@
+name: geo
+
+# E2 · Fuente especializada: lugares para eventos de OpenStreetMap (Overpass), una vez por semana.
+# 10 consultas (una por municipio) con pausa de 5 s, User-Agent con contacto y robots.txt respetado.
+on:
+  schedule:
+    - cron: "43 9 * * 1"        # lunes 09:43 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: captura
+  cancel-in-progress: false
+
+jobs:
+  geo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TDL_CONTACTO: "21460541@colima.tecnm.mx; https://github.com/Ximenaar1/tdl-ximena"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Evidencia de robots.txt (incluye overpass-api.de)
+        run: python -m extractores.verificar_robots
+      - name: Capturar OpenStreetMap a Bronce
+        run: python -m extractores.osm
+      - name: Bronce -> Oro (lugares para eventos)
+        if: always()
+        run: python -m pipeline.geo
+      - name: Guardar resultados en el repositorio
+        if: always()
+        run: |
+          git config user.name "tdl-captura-bot"
+          git config user.email "tdl-captura-bot@users.noreply.github.com"
+          git add data calidad docs/E0/evidencia
+          git diff --cached --quiet || git commit -m "geo: OpenStreetMap (${GITHUB_RUN_ID})"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

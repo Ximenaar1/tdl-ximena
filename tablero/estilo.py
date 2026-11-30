@@ -336,7 +336,7 @@ def pie(creditos_html):
         'cada 6 horas. Código y evidencia: <a href="https://github.com/Ximenaar1/tdl-ximena" target="_blank">'
         "github.com/Ximenaar1/tdl-ximena</a></div>"
         '<div><h4>Fuentes de datos</h4><a href="https://open-meteo.com/" target="_blank">Open-Meteo</a> '
-        "(CC BY 4.0)<br>NASA LaRC POWER Project</div>"
+        "(CC BY 4.0)<br>NASA LaRC POWER Project<br>Lugares: © colaboradores de OpenStreetMap (ODbL)</div>"
         f"<div><h4>Créditos de imágenes</h4>{creditos_html}</div></footer>")
 
 

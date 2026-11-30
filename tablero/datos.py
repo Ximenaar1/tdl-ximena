@@ -248,3 +248,12 @@ def lluvia_por_mes_zona(oro):
 
 def cargar_oro(raiz=RAIZ):
     return pd.read_csv(Path(raiz) / "data" / "oro" / "clima_municipio_mes.csv")
+
+
+def cargar_lugares(raiz=RAIZ):
+    """Lugares para eventos de OpenStreetMap (E2). Vacio si todavia no hay captura."""
+    ruta = Path(raiz) / "data" / "oro" / "lugares_eventos.csv"
+    if not ruta.exists():
+        return pd.DataFrame(columns=["osm_id", "nombre", "categoria", "lat", "lon", "municipio", "municipio_nombre",
+                                     "zona", "archivo_bronce", "captura_utc"])
+    return pd.read_csv(ruta)

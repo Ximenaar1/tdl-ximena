@@ -269,6 +269,38 @@ def pantalla_tablero():
                      alt.Tooltip("dias_lluvia:Q", title="Días con lluvia", format=".1f")])
         st.altair_chart(estilo.tema_grafica(lineas, alto=300), use_container_width=True)
 
+    # ---------- 4b. Lugares para eventos (OpenStreetMap, E2) ----------
+    with st.container(key="sec_lugares"):
+        st.html(estilo.titulo_seccion("ubicacion", "¿Dónde hacer tu evento?",
+                                      "Salones y jardines de eventos, centros de convenciones y comunitarios, parques "
+                                      "y tiendas de artículos para fiestas registrados en OpenStreetMap."))
+        lugares = datos.cargar_lugares()
+        if lugares.empty:
+            st.info("Todavía no hay captura de OpenStreetMap. Se descarga sola una vez por semana.")
+        else:
+            categorias = sorted(lugares["categoria"].unique())
+            c1, c2 = st.columns([1, 2])
+            mun_mapa = c1.selectbox("Municipio", ["Todos"] + sorted(lugares["municipio_nombre"].unique()),
+                                    key="mun_mapa")
+            elegidas = c2.multiselect("Tipo de lugar", categorias, default=categorias, key="cat_mapa")
+            vista = lugares[lugares["categoria"].isin(elegidas)]
+            if mun_mapa != "Todos":
+                vista = vista[vista["municipio_nombre"] == mun_mapa]
+            colores = {c: col for c, col in zip(categorias, ["#5AA9FF", "#F5B544", "#4FD1A1", "#C792EA", "#FF6B5E",
+                                                             "#9CCBFF"])}
+            st.map(vista.assign(color=vista["categoria"].map(colores)), latitude="lat", longitude="lon",
+                   color="color", size=60, use_container_width=True)
+            st.html('<div class="leyenda">' + "".join(
+                f'<span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:'
+                f'{colores[c]}"></i> {c} ({int((vista["categoria"] == c).sum())})</span>' for c in elegidas) + "</div>")
+            with st.expander(f"Ver la lista ({len(vista)} lugares)"):
+                st.dataframe(vista[["nombre", "categoria", "municipio_nombre", "zona"]].rename(
+                    columns={"nombre": "Lugar", "categoria": "Tipo", "municipio_nombre": "Municipio", "zona": "Zona"}),
+                    hide_index=True, use_container_width=True)
+            st.caption(f"Datos © colaboradores de OpenStreetMap (licencia ODbL), consultados el "
+                       f"{datos.fecha_corta(str(lugares['captura_utc'].max())[:10])}. Solo lugares, sin datos de "
+                       "personas. OpenStreetMap lo editan voluntarios: puede faltar algún lugar.")
+
     # ---------- 5. Analisis estadistico (para los profesores) ----------
     with st.container(key="sec_estadistica"):
         with st.expander("Análisis estadístico: PCA y MANOVA por zona"):
