@@ -13,6 +13,7 @@ select = ["E", "F", "I", "W"]
 "laboratorio/multivariado.py" = ["E501"]
 # CSS e iconos SVG en linea
 "tablero/estilo.py" = ["E501"]
+"tablero/escenas.py" = ["E501"]
 # Textos largos para el usuario
 "tablero/app.py" = ["E501"]
 # Notebook explicativo: las importaciones van despues de ubicar la raiz del repositorio

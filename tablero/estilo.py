@@ -107,15 +107,15 @@ def foto_base64(nombre):
 
 # ---------------- CSS global ----------------
 CSS = """
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap');
 :root{--fondo:#070B16;--superficie:#0E1526;--borde:rgba(255,255,255,.08);--texto:#E8ECF5;--suave:#8C97AD;
 --lluvia:#5AA9FF;--sol:#F5B544;--alerta:#FF6B5E;--bajo:#4FD1A1;--medio:#F5B544;--alto:#FF6B5E;
---display:'Fraunces',Georgia,serif;--cuerpo:'Inter',system-ui,sans-serif;--radio:20px}
+--display:'Instrument Serif',Georgia,serif;--cuerpo:'Inter',system-ui,sans-serif;--radio:20px}
 html,body,[class*="css"],.stApp{font-family:var(--cuerpo);color:var(--texto)}
 .stApp{background:radial-gradient(1200px 600px at 70% -10%,#13254A 0%,transparent 60%),var(--fondo)}
 #MainMenu,footer,header[data-testid="stHeader"],[data-testid="stToolbar"],[data-testid="stDecoration"]{display:none!important}
 .block-container{padding-top:0!important;max-width:1180px}
-h1,h2,h3{font-family:var(--display)!important;letter-spacing:-.01em;font-weight:600!important}
+h1,h2,h3{font-family:var(--display)!important;letter-spacing:-.01em;font-weight:400!important}
 .ico{vertical-align:-4px;flex:none}
 /* ----- hero ----- */
 .stApp{overflow-x:hidden}
@@ -189,11 +189,14 @@ h1,h2,h3{font-family:var(--display)!important;letter-spacing:-.01em;font-weight:
 .zonas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .zona{position:relative;overflow:hidden;border-radius:var(--radio);border:1px solid var(--borde);background:var(--superficie);
  min-height:300px;display:flex;flex-direction:column}
-.zona .escena{height:130px;position:relative;background:linear-gradient(180deg,#101B33,#0E1526)}
+.zona .escena{height:180px;position:relative;overflow:hidden;background:linear-gradient(180deg,#101B33,#0E1526)}
+.zona .escena.foto{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.zona:hover .escena.foto{transform:scale(1.06)}
+.zona .escena.foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,var(--superficie))}
 .zona .escena svg{position:absolute;inset:0;width:100%;height:100%}
 .zona .escena.foto{background:var(--foto) center/cover}
 .zona .cuerpo{padding:18px 20px 22px}
-.zona h3{display:flex;gap:10px;align-items:center;margin:0 0 4px!important;font-size:1.45rem}
+.zona h3{display:flex;gap:10px;align-items:center;margin:0 0 4px!important;font-size:2rem}
 .zona .municipios{color:var(--suave);font-size:.82rem;margin-bottom:12px}
 .zona .dato{display:flex;gap:10px;align-items:baseline;margin:8px 0;color:#D5DCEA;line-height:1.45}
 .zona .dato .ico{color:var(--suave)}
@@ -294,11 +297,12 @@ def aviso(texto, tipo="alerta"):
 ICONO_ZONA = {"costa": "olas", "valle": "valle", "sierra": "montana"}
 
 
-def tarjetas_zonas(zonas):
-    """zonas: lista de dicts con zona, municipios y datos [(icono, html)] ya redactados con cifras de datos.py."""
+def tarjetas_zonas(zonas, fotos=None):
+    """zonas: lista de dicts con zona, municipios y datos [(icono, html)] ya redactados con cifras de datos.py.
+    fotos: {zona: url} opcional."""
     tarjetas = []
     for z in zonas:
-        foto = foto_base64(z["zona"])
+        foto = (fotos or {}).get(z["zona"]) or foto_base64(z["zona"])
         escena = (f'<div class="escena foto" style="--foto:url({foto})"></div>' if foto
                   else f'<div class="escena">{ESCENA_ZONA[z["zona"]]}</div>')
         datos_html = "".join(f'<div class="dato">{icono(i, 17)}<div>{t}</div></div>' for i, t in z["datos"])
@@ -390,6 +394,10 @@ CSS_PANTALLAS = """
  background:repeating-conic-gradient(rgba(255,214,140,.16) 0 6deg,transparent 6deg 18deg);
  mask-image:radial-gradient(circle,#000 30%,transparent 70%);animation:girar 40s linear infinite}
 @keyframes girar{to{transform:rotate(360deg)}}
+/* ----- escenas en iframe a pantalla completa ----- */
+[class*="st-key-escena_"]{width:100vw;margin-left:calc(50% - 50vw)}
+[class*="st-key-escena_"] iframe{width:100vw!important;height:100vh!important;min-height:620px;display:block;border:0}
+[class*="st-key-escena_"] [data-testid="stElementContainer"],[class*="st-key-escena_"] .element-container{width:100%!important}
 /* ----- portada ----- */
 .portada .centro{position:relative;z-index:4;min-height:78vh;display:flex;flex-direction:column;align-items:center;
  justify-content:center;text-align:center;padding:0 1.2rem}
@@ -401,7 +409,7 @@ CSS_PANTALLAS = """
 .desliza{position:relative;z-index:4;text-align:center;color:var(--suave);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;
  opacity:0;animation:palabra 1s 2.6s forwards}
 /* ----- botones ----- */
-.st-key-cta{position:relative;z-index:6;margin-top:-30vh;display:flex;justify-content:center;opacity:0;animation:palabra .9s 1.9s forwards}
+.st-key-cta{position:relative;z-index:6;margin-top:-27vh;display:flex;justify-content:center;opacity:0;animation:palabra .9s 1.9s forwards}
 .st-key-cta button{font-family:var(--cuerpo)!important;font-size:1.15rem!important;font-weight:600!important;padding:.95rem 2.6rem!important;
  border-radius:999px!important;border:0!important;color:#07101F!important;background:linear-gradient(135deg,#9CCBFF,#5AA9FF)!important;
  box-shadow:0 0 0 0 rgba(90,169,255,.6),0 18px 50px rgba(90,169,255,.35)!important;animation:pulso 2.4s ease-out infinite;
@@ -436,8 +444,9 @@ CSS_PANTALLAS = """
  text-shadow:0 0 50px color-mix(in srgb,var(--nivel) 45%,transparent);opacity:0;animation:palabra 1s .35s forwards}
 .resultado-grande .explica{max-width:680px;color:#E2E8F3;font-size:clamp(1rem,2vw,1.2rem);line-height:1.55;opacity:0;animation:palabra 1s .9s forwards}
 .resultado-grande .base{color:var(--suave);font-size:.85rem;margin-top:14px;opacity:0;animation:palabra 1s 1.3s forwards}
-.st-key-acciones{position:relative;z-index:6;margin-top:-14vh;opacity:0;animation:palabra .9s 1.6s forwards}
-@media (max-width:760px){.st-key-cta{margin-top:-24vh}.st-key-acciones{margin-top:-6vh}.rayos-sol{width:340px;height:340px;margin:-100px 0 0 -170px;left:78%}
+.st-key-acciones{position:relative;z-index:6;margin-top:-17vh;max-width:760px;margin-left:auto;margin-right:auto;opacity:0;animation:palabra .9s 1.6s forwards}
+.st-key-acciones button{background:rgba(8,13,26,.55)!important;backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.18)!important;border-radius:999px!important;color:#fff!important;min-height:48px}
+@media (max-width:760px){.st-key-cta{margin-top:-24vh}.st-key-acciones{margin-top:-20vh}.rayos-sol{width:340px;height:340px;margin:-100px 0 0 -170px;left:78%}
  .astro{width:120px;height:120px;margin-left:-60px;left:78%;top:6vh}}
 @media (prefers-reduced-motion:reduce){.portada h1 .p,.portada .sub,.portada .etiqueta,.desliza,.st-key-cta,.st-key-saltar,.st-key-acciones,
  .resultado-grande .lugar,.resultado-grande .veredicto,.resultado-grande .explica,.resultado-grande .base{opacity:1!important;transform:none!important;filter:none!important}

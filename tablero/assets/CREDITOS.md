@@ -1,21 +1,19 @@
 # Créditos de imágenes del tablero
 
-**Estado actual:** el tablero no usa fotos de terceros. Las ilustraciones (volcán, costa, valle, sierra) y los
-iconos son dibujos SVG hechos para este proyecto, dentro de `tablero/estilo.py`.
+Las fotos se muestran desde el CDN de Unsplash (images.unsplash.com), ya recortadas y comprimidas por Unsplash
+(1920 px en computadora, 900 px en celular). Todas son gratuitas bajo la **Unsplash License**
+(https://unsplash.com/license): se pueden usar sin pagar y sin pedir permiso; se da crédito al autor por cortesía.
+Revisadas el 30-nov-2026 en la página de cada foto. Iconos e ilustraciones SVG: hechos para este proyecto.
 
-## Si se agregan fotos (opcional)
-El código ya las usa solas si existen estos archivos en esta carpeta:
+| Uso | Autor | Página de la foto | Lugar | Licencia |
+|---|---|---|---|---|
+| portada | Sergio R. Ortiz | https://unsplash.com/photos/9-Jl6OMufUA | Volcán de Fuego, Colima | Unsplash License |
+| bajo | Troy Olson | https://unsplash.com/photos/Gw2ODMZDeK4 | Bonners Ferry, EUA | Unsplash License |
+| medio | Les Anderson | https://unsplash.com/photos/jZbuoLamSG4 | - | Unsplash License |
+| alto | Justin Wolff | https://unsplash.com/photos/HhV8vUbxJdM | San Antonio, EUA | Unsplash License |
+| costa | Sergio R. Ortiz | https://unsplash.com/photos/CP-eg3N16jQ | Las Hadas, Manzanillo | Unsplash License |
+| valle | Kyle Petzer | https://unsplash.com/photos/sD_JW9vvUUA | Colima, Colima | Unsplash License |
+| sierra | Jose Rivera | https://unsplash.com/photos/dcEG_RfUHnU | Comala, Colima | Unsplash License |
 
-| Archivo | Dónde se usa | Qué foto buscar |
-|---|---|---|
-| `hero.webp` | Fondo del encabezado (con zoom lento) | Panorámica del Volcán de Colima o del valle, sin personas |
-| `costa.webp` | Tarjeta de la costa | Costa de Manzanillo, Armería o Tecomán, sin personas |
-| `valle.webp` | Tarjeta del valle | Campos del valle de Colima, sin personas |
-| `sierra.webp` | Tarjeta de la sierra | Sierra de Minatitlán o Ixtlahuacán, sin personas |
-
-Reglas: solo licencia libre verificable (Unsplash License, Pexels License o Wikimedia Commons CC0, CC BY o CC BY-SA),
-formato WebP de menos de 300 KB, sin personas identificables ni logotipos. Por cada foto, anotar aquí:
-
-| Archivo | Autor | Enlace de la foto | Licencia |
-|---|---|---|---|
-| (pendiente) | | | |
+Para cambiar una foto: editar `FOTOS` en `tablero/escenas.py` (el identificador `photo-...` sale de la página de la
+foto en Unsplash) y actualizar esta tabla.

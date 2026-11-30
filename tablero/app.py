@@ -11,9 +11,10 @@ from pathlib import Path
 
 import altair as alt
 import streamlit as st
+import streamlit.components.v1 as components
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from tablero import datos, estilo  # noqa: E402
+from tablero import datos, escenas, estilo  # noqa: E402
 
 st.set_page_config(page_title="¿Va a llover en tu evento? · Colima", page_icon=":material/rainy:", layout="wide",
                    initial_sidebar_state="collapsed")
@@ -52,7 +53,8 @@ def ir(pantalla, **valores):
 
 
 def pantalla_portada():
-    st.html(estilo.portada())
+    with st.container(key="escena_portada"):
+        components.html(escenas.portada(), height=760)
     with st.container(key="cta"):
         st.button("Descúbrelo", on_click=ir, args=("donde",))
     with st.container(key="saltar"):
@@ -101,7 +103,8 @@ def pantalla_resultado():
     base = ("Basado en el pronóstico de los próximos 7 días (Open-Meteo)." if r["fuente"] == "pronóstico" else
             "La fecha está a más de 7 días: basado en lo que pasó ese mes en años anteriores." if r["fuente"] else "")
     lugar = f"{estado.municipio} · {datos.fecha_corta(estado.fecha)} {estado.fecha.year}"
-    st.html(estilo.resultado_grande(r["nivel"], r["titulo"], r["detalle"], lugar, base))
+    with st.container(key=f"escena_resultado_{r['nivel']}"):
+        components.html(escenas.resultado(r["nivel"], estilo.sin_emoji(r["detalle"]), lugar, base), height=760)
     with st.container(key="acciones"):
         c1, c2, c3 = st.columns(3)
         c1.button("Probar otra fecha", key="volver_fecha", on_click=ir, args=("cuando",), use_container_width=True)
@@ -241,7 +244,7 @@ def pantalla_tablero():
                                f"{perfil.loc['valle', 'noche_c']:.0f} °C en el valle. Piensa en ventilación y bebidas."),
                 ("lluvia", f"<b>Menos días de lluvia</b>: unos {dl['costa']:.0f} al mes en temporada de lluvias.")]},
         ]
-        st.html(estilo.tarjetas_zonas(zonas))
+        st.html(estilo.tarjetas_zonas(zonas, {z: escenas.url_foto(z, 900) for z in ZONAS}))
         mz = datos.lluvia_por_mes_zona(oro)
         st.html('<p class="bajada" style="margin-top:28px">Días con lluvia en un mes normal, por zona. De junio a octubre '
                 "llueve casi a diario en la sierra; de diciembre a mayo casi no llueve en ninguna zona.</p>")
@@ -303,7 +306,7 @@ def pantalla_tablero():
 
 
     # ---------- 7. Pie ----------
-    st.html(estilo.pie(estilo.creditos_imagenes()))
+    st.html(estilo.pie(escenas.creditos_html()))
 
 
 with st.container(key=f"pantalla_{estado.pantalla}"):

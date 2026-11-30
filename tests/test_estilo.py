@@ -25,3 +25,13 @@ def test_semana_e_indicadores_muestran_las_cifras_recibidas():
     ind = estilo.indicadores([{"icono": "base", "valor": 93, "sufijo": " %", "texto": "x"}])
     assert "--meta:93" in ind
     assert not EMOJI.search(estilo.hero("¿Va a llover en tu evento?", "texto") + estilo.pie("c"))
+
+
+def test_escenas_usan_foto_y_texto_recibido():
+    from tablero import escenas
+
+    html = escenas.resultado("alto", "Reserva toldo.", "Minatitlán · ago 2027", "base")
+    assert escenas.FOTOS["alto"]["id"] in html and "Reserva toldo." in html and '"rayos": true' in html
+    assert "Riesgo de lluvia <em>alto</em>" in html
+    assert escenas.FOTOS["portada"]["id"] in escenas.portada()
+    assert "Unsplash License" in escenas.creditos_html()
