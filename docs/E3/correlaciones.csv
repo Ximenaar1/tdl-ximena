@@ -1,0 +1,8 @@
+,lluvia_total_mm,dias_lluvia,tmax_media_c,tmin_media_c,viento_max_medio_kmh,radiacion_media_mj_m2,et0_total_mm
+lluvia_total_mm,1.0,0.89,-0.25,0.38,-0.46,-0.35,-0.4
+dias_lluvia,0.89,1.0,-0.23,0.44,-0.57,-0.35,-0.4
+tmax_media_c,-0.25,-0.23,1.0,0.28,0.44,0.44,0.62
+tmin_media_c,0.38,0.44,0.28,1.0,-0.18,-0.1,-0.08
+viento_max_medio_kmh,-0.46,-0.57,0.44,-0.18,1.0,0.6,0.68
+radiacion_media_mj_m2,-0.35,-0.35,0.44,-0.1,0.6,1.0,0.95
+et0_total_mm,-0.4,-0.4,0.62,-0.08,0.68,0.95,1.0

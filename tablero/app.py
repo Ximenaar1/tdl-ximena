@@ -62,7 +62,37 @@ st.caption(f"Negro: lluvia observada. Línea con puntos: pronóstico; banda: int
 with st.expander("Ver tabla del pronóstico"):
     st.dataframe(pron[["mes", "pronostico_mm", "minimo_95_mm", "maximo_95_mm"]], use_container_width=True)
 
-# ---------- 3. Por que confiar en estos datos ----------
+# ---------- 3. Perfiles climaticos por zona (E3) ----------
+st.header("¿Qué tan distinto es el clima de costa, valle y sierra?")
+pca = datos.cargar_pca()
+mv = datos.cargar_manova()
+centros = datos.resumen_zonas(pca)
+st.write("Resumimos 7 variables del clima de cada mes (lluvia, días de lluvia, temperaturas, viento, sol y "
+         "evaporación) en dos ejes. **Sol y sequedad** (horizontal): a la derecha, meses secos, soleados y con "
+         "viento; a la izquierda, meses de lluvia. **Calor y bochorno** (vertical): arriba, noches calientes y "
+         "húmedas; abajo, meses frescos.")
+colores = alt.Scale(domain=["costa", "valle", "sierra"], range=["#1f77b4", "#2ca02c", "#d62728"])
+puntos = alt.Chart(pca).mark_circle(size=18, opacity=0.25).encode(
+    x=alt.X("PC1:Q", title=f"Sol y sequedad (PC1, {mv['pca_explicada'][0]} %)"),
+    y=alt.Y("PC2:Q", title=f"Calor y bochorno (PC2, {mv['pca_explicada'][1]} %)"),
+    color=alt.Color("zona:N", scale=colores), tooltip=["nombre", "mes", "zona"])
+centro = alt.Chart(centros).mark_point(size=120, filled=True, stroke="black").encode(
+    x="PC1:Q", y="PC2:Q", color=alt.Color("zona:N", scale=colores),
+    shape=alt.Shape("temporada:N", title="temporada"), tooltip=["nombre", "zona", "temporada", "PC1", "PC2"])
+st.altair_chart(puntos + centro, use_container_width=True)
+st.caption("Cada punto chico es un municipio en un mes; los puntos grandes son el promedio de cada municipio en "
+           "secas y en lluvias. En lluvias la sierra queda más a la izquierda (la más lluviosa) y la costa más "
+           "arriba (noches más calientes).")
+p_pillai = mv["manova"]["p_pillai"]
+st.markdown(f"- **¿Las zonas son realmente distintas?** Sí: la prueba MANOVA (traza de Pillai = "
+            f"{mv['manova']['pillai']:.2f}, p {'< 0.001' if p_pillai < 0.001 else f'= {p_pillai:.3f}'}) indica "
+            "que costa, valle y sierra tienen perfiles de clima diferentes considerando las 7 variables juntas.")
+st.markdown("- **Qué cambia más:** la temperatura mínima (la costa tiene noches unos 3 °C más calientes), el viento "
+            "(menor en la sierra) y los días con lluvia (más en la sierra). La lluvia total del mes no difiere "
+            "tanto entre zonas como el número de días con lluvia.")
+st.caption("Detalle del análisis: docs/E3/multivariado.md")
+
+# ---------- 4. Por que confiar en estos datos ----------
 st.header("¿Por qué confiar en estos datos?")
 ind = datos.indicadores_calidad()
 c1, c2, c3 = st.columns(3)

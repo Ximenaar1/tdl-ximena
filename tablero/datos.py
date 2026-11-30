@@ -85,3 +85,23 @@ def indicadores_calidad(raiz=RAIZ):
         "registros_plata": len(plata),
         "ultimo_dia_con_dato": str(plata["fecha"].max())[:10],
     }
+
+
+NOMBRE_PC = {"PC1": "Sol y sequedad", "PC2": "Calor y bochorno"}
+
+
+def cargar_pca(raiz=RAIZ):
+    """Puntajes PC1/PC2 por municipio-mes (E3), con el nombre del municipio."""
+    pca = pd.read_csv(Path(raiz) / "data" / "oro" / "pca_municipio_mes.csv")
+    pca["nombre"] = pca["municipio"].map(NOMBRE).fillna(pca["municipio"])
+    return pca
+
+
+def resumen_zonas(pca):
+    """Centro de cada municipio por temporada en el mapa PC1/PC2."""
+    return pca.groupby(["nombre", "zona", "temporada"], as_index=False)[["PC1", "PC2"]].mean().round(2)
+
+
+def cargar_manova(raiz=RAIZ):
+    ruta = Path(raiz) / "docs" / "E3" / "multivariado.json"
+    return json.loads(ruta.read_text(encoding="utf-8"))

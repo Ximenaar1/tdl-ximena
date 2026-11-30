@@ -1,6 +1,6 @@
 name: analisis
 
-# Corre el pronostico de E1 (statsmodels) y guarda reporte, figuras y CSV del pronostico en el repo.
+# Corre el pronostico de E1 (statsmodels) y el analisis multivariado de E3 y guarda reporte, figuras y CSV del pronostico en el repo.
 on:
   workflow_dispatch:
   push:
@@ -35,6 +35,8 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Pronostico de lluvia mensual (4 modelos)
         run: python -m laboratorio.pronostico
+      - name: Mapa multivariado E3 (PCA y MANOVA por zona)
+        run: python -m laboratorio.multivariado
       - name: Ejecutar el notebook explicativo de limpieza (E1)
         run: |
           pip install nbconvert ipykernel
@@ -43,7 +45,7 @@ jobs:
         run: |
           git config user.name "tdl-analisis-bot"
           git config user.email "tdl-analisis-bot@users.noreply.github.com"
-          git add docs/E1 data/oro/pronostico_lluvia_colima.csv
+          git add docs/E1 docs/E3 data/oro/pronostico_lluvia_colima.csv data/oro/pca_*.csv
           git diff --cached --quiet || git commit -m "analisis: pronostico E1 (${GITHUB_RUN_ID})"
           git pull --rebase origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"
