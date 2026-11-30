@@ -9,8 +9,8 @@ import json
 from html import escape
 
 FOTOS = {
-    "portada": {"id": "photo-1579798453683-60c7bd09f3a3", "autor": "Sergio R. Ortiz",
-                "pagina": "https://unsplash.com/photos/9-Jl6OMufUA", "lugar": "Volcán de Fuego, Colima"},
+    "portada": {"id": "photo-1603751178823-dbb4110907a6", "autor": "Kyle Petzer",
+                "pagina": "https://unsplash.com/photos/sD_JW9vvUUA", "lugar": "Volcán de Colima"},
     "bajo": {"id": "photo-1780728955106-48b649e0dd8f", "autor": "Troy Olson",
              "pagina": "https://unsplash.com/photos/Gw2ODMZDeK4", "lugar": "Bonners Ferry, EUA"},
     "medio": {"id": "photo-1483167496759-08cd7175e235", "autor": "Les Anderson",
@@ -19,8 +19,8 @@ FOTOS = {
              "pagina": "https://unsplash.com/photos/HhV8vUbxJdM", "lugar": "San Antonio, EUA"},
     "costa": {"id": "photo-1579554132669-9a3cfea7e73e", "autor": "Sergio R. Ortiz",
               "pagina": "https://unsplash.com/photos/CP-eg3N16jQ", "lugar": "Las Hadas, Manzanillo"},
-    "valle": {"id": "photo-1603751178823-dbb4110907a6", "autor": "Kyle Petzer",
-              "pagina": "https://unsplash.com/photos/sD_JW9vvUUA", "lugar": "Colima, Colima"},
+    "valle": {"id": "photo-1579563676678-0d0fd35062a3", "autor": "Daniel Jiménez",
+              "pagina": "https://unsplash.com/photos/E5EqswrgAIo", "lugar": "Volcán de Colima"},
     "sierra": {"id": "photo-1652056040716-3dfcf13fa1f8", "autor": "Jose Rivera",
                "pagina": "https://unsplash.com/photos/dcEG_RfUHnU", "lugar": "Comala, Colima"},
 }

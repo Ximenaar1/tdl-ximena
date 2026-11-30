@@ -114,7 +114,9 @@ CSS = """
 html,body,[class*="css"],.stApp{font-family:var(--cuerpo);color:var(--texto)}
 .stApp{background:radial-gradient(1200px 600px at 70% -10%,#13254A 0%,transparent 60%),var(--fondo)}
 #MainMenu,footer,header[data-testid="stHeader"],[data-testid="stToolbar"],[data-testid="stDecoration"]{display:none!important}
-.block-container{padding-top:0!important;max-width:1180px}
+.block-container,[data-testid="stMainBlockContainer"],[data-testid="stAppViewBlockContainer"]{padding-top:0!important;max-width:1180px}
+[data-testid="stAppViewContainer"]>section,[data-testid="stMain"]{padding-top:0!important}
+.paso h2,.titulo-seccion h2,.zona h3,.grupo-zona,.resultado .nivel,.dia .mm,.indicador .cifra,.hero h1{font-family:'Instrument Serif',Georgia,serif!important;font-weight:400!important}
 h1,h2,h3{font-family:var(--display)!important;letter-spacing:-.01em;font-weight:400!important}
 .ico{vertical-align:-4px;flex:none}
 /* ----- hero ----- */

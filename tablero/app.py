@@ -5,6 +5,7 @@ Publico: Streamlit Community Cloud (archivo principal: tablero/app.py). Lee los 
 captura y el analisis de GitHub Actions actualizan solos.
 Las cifras salen de tablero/datos.py; tablero/estilo.py solo da la presentacion.
 """
+import importlib
 import sys
 from datetime import date, timedelta
 from pathlib import Path
@@ -15,6 +16,11 @@ import streamlit.components.v1 as components
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from tablero import datos, escenas, estilo  # noqa: E402
+
+# Streamlit Cloud vuelve a correr app.py en cada cambio pero conserva los modulos ya importados:
+# se recargan para que un git push no deje mezcladas versiones viejas y nuevas.
+for _modulo in (datos, estilo, escenas):
+    importlib.reload(_modulo)
 
 st.set_page_config(page_title="¿Va a llover en tu evento? · Colima", page_icon=":material/rainy:", layout="wide",
                    initial_sidebar_state="collapsed")

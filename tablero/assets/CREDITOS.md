@@ -7,12 +7,12 @@ Revisadas el 30-nov-2026 en la página de cada foto. Iconos e ilustraciones SVG:
 
 | Uso | Autor | Página de la foto | Lugar | Licencia |
 |---|---|---|---|---|
-| portada | Sergio R. Ortiz | https://unsplash.com/photos/9-Jl6OMufUA | Volcán de Fuego, Colima | Unsplash License |
+| portada | Kyle Petzer | https://unsplash.com/photos/sD_JW9vvUUA | Volcán de Colima | Unsplash License |
 | bajo | Troy Olson | https://unsplash.com/photos/Gw2ODMZDeK4 | Bonners Ferry, EUA | Unsplash License |
 | medio | Les Anderson | https://unsplash.com/photos/jZbuoLamSG4 | - | Unsplash License |
 | alto | Justin Wolff | https://unsplash.com/photos/HhV8vUbxJdM | San Antonio, EUA | Unsplash License |
 | costa | Sergio R. Ortiz | https://unsplash.com/photos/CP-eg3N16jQ | Las Hadas, Manzanillo | Unsplash License |
-| valle | Kyle Petzer | https://unsplash.com/photos/sD_JW9vvUUA | Colima, Colima | Unsplash License |
+| valle | Daniel Jiménez | https://unsplash.com/photos/E5EqswrgAIo | Volcán de Colima | Unsplash License |
 | sierra | Jose Rivera | https://unsplash.com/photos/dcEG_RfUHnU | Comala, Colima | Unsplash License |
 
 Para cambiar una foto: editar `FOTOS` en `tablero/escenas.py` (el identificador `photo-...` sale de la página de la
