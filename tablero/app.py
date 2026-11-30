@@ -61,12 +61,18 @@ def pantalla_portada():
         st.button("Ver el tablero completo", on_click=ir, args=("tablero",))
 
 
+FRASE_ZONA = {"sierra": "La zona donde más llueve en temporada de lluvias.",
+              "valle": "Días más calientes y con más viento.",
+              "costa": "Noches más calientes y menos días de lluvia."}
+
+
 def pantalla_donde():
     st.html(estilo.encabezado_paso(1, 2, "¿Dónde será tu evento?", "Elige el municipio. Cada zona de Colima tiene "
                                    "su propio clima."))
     for zona in ZONAS[::-1]:  # sierra, valle, costa
         nombres = [n for n, z in datos.ZONA.items() if z == zona]
-        st.html(estilo.grupo_zona(zona, f"{len(nombres)} municipios"))
+        st.html(estilo.grupo_zona(zona, f"{len(nombres)} municipios", escenas.url_foto(zona, 1400),
+                                  FRASE_ZONA[zona]))
         columnas = st.columns(min(len(nombres), 5))
         for i, nombre in enumerate(sorted(nombres)):
             columnas[i % len(columnas)].button(nombre, key=f"mun_{datos.CLAVE[nombre]}", on_click=ir,

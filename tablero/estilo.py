@@ -194,7 +194,7 @@ h1,h2,h3{font-family:var(--display)!important;letter-spacing:-.01em;font-weight:
 .zona:hover .escena.foto{transform:scale(1.06)}
 .zona .escena.foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,var(--superficie))}
 .zona .escena svg{position:absolute;inset:0;width:100%;height:100%}
-.zona .escena.foto{background:var(--foto) center/cover}
+.zona .escena.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .zona .cuerpo{padding:18px 20px 22px}
 .zona h3{display:flex;gap:10px;align-items:center;margin:0 0 4px!important;font-size:2rem}
 .zona .municipios{color:var(--suave);font-size:.82rem;margin-bottom:12px}
@@ -303,7 +303,7 @@ def tarjetas_zonas(zonas, fotos=None):
     tarjetas = []
     for z in zonas:
         foto = (fotos or {}).get(z["zona"]) or foto_base64(z["zona"])
-        escena = (f'<div class="escena foto" style="--foto:url({foto})"></div>' if foto
+        escena = (f'<div class="escena foto"><img src="{foto}" alt="Paisaje de la zona {z["zona"]}" loading="lazy"></div>' if foto
                   else f'<div class="escena">{ESCENA_ZONA[z["zona"]]}</div>')
         datos_html = "".join(f'<div class="dato">{icono(i, 17)}<div>{t}</div></div>' for i, t in z["datos"])
         tarjetas.append(
@@ -428,7 +428,14 @@ CSS_PANTALLAS = """
 .progreso{height:3px;max-width:320px;margin:18px auto 0;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}
 .progreso span{display:block;height:100%;background:linear-gradient(90deg,var(--lluvia),#9CCBFF);animation:llenar .9s ease-out both}
 @keyframes llenar{from{width:0}}
-.grupo-zona{display:flex;gap:10px;align-items:center;margin:30px 0 10px;font-family:var(--display);font-size:1.3rem}
+.banner-zona{position:relative;overflow:hidden;height:170px;border-radius:22px;margin:34px 0 12px;border:1px solid var(--borde);background:var(--superficie)}
+.banner-zona img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04);animation:kbz 20s ease-in-out infinite alternate}
+@keyframes kbz{to{transform:scale(1.14) translateX(-2%)}}
+.banner-zona::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,11,22,.88) 0%,rgba(7,11,22,.45) 55%,rgba(7,11,22,.1) 100%)}
+.banner-texto{position:absolute;z-index:2;left:26px;bottom:20px;right:26px}
+.banner-texto p{color:#D5DCEA;margin:4px 0 0;max-width:520px}
+.grupo-zona{display:flex;gap:10px;align-items:center;font-family:var(--display);font-size:2.2rem;line-height:1}
+.grupo-zona span{font-family:var(--cuerpo);font-size:.85rem;color:#C5CEDF}
 [class*="st-key-mun_"] button,[class*="st-key-cuando_"] button{width:100%;min-height:84px;border-radius:18px!important;
  background:var(--superficie)!important;border:1px solid var(--borde)!important;color:var(--texto)!important;font-size:1.05rem!important;
  font-weight:500!important;transition:transform .2s,border-color .2s,background .2s!important}
@@ -507,10 +514,12 @@ def encabezado_paso(numero, total, titulo, texto):
             '</div></div>')
 
 
-def grupo_zona(zona, municipios):
-    return (f'<div class="grupo-zona" style="color:{COLOR[zona]}">{icono(ICONO_ZONA[zona], 24)} {zona.capitalize()}'
-            f'<span style="font-family:var(--cuerpo);font-size:.85rem;color:var(--suave)">· {escape(municipios)}'
-            '</span></div>')
+def grupo_zona(zona, municipios, foto=None, frase=""):
+    """Encabezado de zona en '¿Donde?': banner con foto, nombre y una frase corta."""
+    img = f'<img src="{foto}" alt="Paisaje de la zona {zona}" loading="eager">' if foto else ""
+    return (f'<div class="banner-zona">{img}<div class="banner-texto"><div class="grupo-zona" style="color:{COLOR[zona]}">'
+            f'{icono(ICONO_ZONA[zona], 26)} {zona.capitalize()}<span>· {escape(municipios)}</span></div>'
+            f'<p>{escape(frase)}</p></div></div>')
 
 
 ESCENA_NIVEL = {"bajo": "sol", "medio": "nublado", "alto": "tormenta", None: "nublado"}
