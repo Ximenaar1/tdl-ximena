@@ -1,0 +1,5 @@
+# HTTP 200
+User-agent: *
+Disallow: /api/
+Disallow: /munin/
+Sitemap: https://z.overpass-api.de/api/sitemap
