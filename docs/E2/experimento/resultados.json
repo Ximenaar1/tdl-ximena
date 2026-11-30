@@ -1,0 +1,40 @@
+{
+  "entorno": {
+    "python": "3.11.18",
+    "pandas": "3.1.1",
+    "numpy": "2.4.6",
+    "archivos_bronce": 590,
+    "mb_bronce": 4.54,
+    "cpus": 4,
+    "fecha_utc": "2026-11-30T23:15:36",
+    "pyarrow": "26.0.1"
+  },
+  "supuestos_2k": {
+    "shapiro_W": 0.9575747938017181,
+    "shapiro_p": 0.39166267832932616,
+    "levene_W": 0.6100215628687796,
+    "levene_p": 0.7398156190803583
+  },
+  "supuestos_dos_vias": {
+    "shapiro_W": 0.9530667238660423,
+    "shapiro_p": 0.47512922425481474,
+    "levene_W": 0.805591950932544,
+    "levene_p": 0.567110303166469
+  },
+  "mejor": {
+    "formato": "parquet",
+    "hilos": 1,
+    "lector": "json",
+    "mean": 0.688186766000006,
+    "std": 0.006049425734969542,
+    "count": 3
+  },
+  "intervalo_prediccion": [
+    0.6581315527946643,
+    0.7182419792053476
+  ],
+  "confirmacion_media": 0.6853474756000025,
+  "confirmacion_dentro": true,
+  "confirmacion_n_dentro": 5,
+  "errores_totales": 0
+}
