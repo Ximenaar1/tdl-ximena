@@ -11,4 +11,4 @@ pandera>=0.20
 pytest>=8.0
 pytest-cov>=5.0
 ruff>=0.5
-streamlit>=1.40     # tablero (tablero/app.py)
+streamlit>=1.45     # tablero (tablero/app.py): st.html y st.container(key=...)
