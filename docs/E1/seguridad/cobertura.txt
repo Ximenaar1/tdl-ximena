@@ -1,5 +1,11 @@
-...........................................                              [100%]
+................................................                         [100%]
 =============================== warnings summary ===============================
+tests/test_experimento.py::test_procesar_lee_toda_la_copia_local
+tests/test_experimento.py::test_procesar_lee_toda_la_copia_local
+tests/test_experimento.py::test_procesar_lee_toda_la_copia_local
+  /home/runner/work/tdl-ximena/tdl-ximena/laboratorio/experimento.py:68: Pandas4Warning: The 'convert_dates' keyword in read_json is deprecated and will be removed in a future version. Pass dtype=False to disable type conversion, or parse date columns with pd.to_datetime after reading.
+    serie = pd.read_json(ruta, typ="series", convert_dates=False)
+
 tests/test_tablero.py::test_textos_sencillos
 tests/test_tablero.py::test_consulta_de_evento_usa_pronostico_o_historia
   /home/runner/work/tdl-ximena/tdl-ximena/tablero/datos.py:123: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
@@ -20,6 +26,7 @@ extractores/fuentes.py               35      0   100%
 extractores/municipios.py             1      0   100%
 extractores/verificar_robots.py      34     34     0%   2-44
 laboratorio/__init__.py               0      0   100%
+laboratorio/experimento.py          293    148    49%   55, 81-83, 96, 104-106, 196-198, 225-228, 233-234, 239-243, 249-255, 259-281, 285-300, 304-319, 323-376, 380-383, 387, 391-480, 484-489, 493-504
 laboratorio/multivariado.py         205    117    43%   40-41, 62-65, 146-147, 153-271, 276-350, 354
 laboratorio/pronostico.py           219    168    23%   58, 72-77, 82-84, 97-98, 104-105, 110-122, 126-130, 134-135, 151, 156-164, 168-309, 313-397, 401
 pipeline/__init__.py                  0      0   100%
@@ -30,5 +37,5 @@ pipeline/puerta_calidad.py           55      7    87%   80-81, 105-106, 112-114
 pipeline/respaldo_bronce.py          43      7    84%   61-66, 70
 pipeline/verificar_bronce.py         25      3    88%   22-23, 33
 ---------------------------------------------------------------
-TOTAL                               973    386    60%
-43 passed, 2 warnings in 3.32s
+TOTAL                              1266    534    58%
+48 passed, 5 warnings in 3.08s
