@@ -1,0 +1,15 @@
+# Tema del tablero "cielo de Colima" (los colores tambien estan en tablero/estilo.py)
+[theme]
+base = "dark"
+primaryColor = "#5AA9FF"
+backgroundColor = "#070B16"
+secondaryBackgroundColor = "#0E1526"
+textColor = "#E8ECF5"
+font = "sans serif"
+
+[client]
+toolbarMode = "minimal"
+showErrorDetails = false
+
+[browser]
+gatherUsageStats = false
