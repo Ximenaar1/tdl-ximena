@@ -1,1 +1,1 @@
-No se encontraron vulnerabilidades conocidas en las dependencias de requirements.txt (2026-11-30).
+No se encontraron vulnerabilidades conocidas en las dependencias de requirements.txt (2026-12-01).
