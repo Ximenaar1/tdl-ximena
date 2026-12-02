@@ -189,7 +189,8 @@ def portada(cielo, hoy, semana, municipio="Colima"):
                  '<small>observatorio del clima</small></div><div class="lado">Para quien renta mobiliario y organiza eventos'
                  f'</div></div>{ahora}<div class="bloque"><span class="chip w" style="animation-delay:.1s">{_PIN} Colima, '
                  f'México · 10 municipios</span><h1>{h1}</h1><p class="sub aparece" style="animation-delay:1s">Elige dónde '
-                 'y cuándo. Te decimos si necesitas toldo, con datos reales que se revisan cada 6 horas.</p></div>')
+                 'y cuándo. Te decimos si va a llover y cómo preparar tu evento, con datos reales que se revisan '
+                 'cada 6 horas.</p></div>')
     return _armar("portada", cielo, contenido, abajo="calc(24vh + 74px)")
 
 

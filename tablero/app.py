@@ -76,7 +76,6 @@ def ir(pantalla, **valores):
 
 # ---------- Portada ----------
 def pantalla_portada():
-    st.html(estilo.css(CIELO_PORTADA))
     hoy = {**hoy_colima, "cielo": CIELO_PORTADA} if hoy_colima else None
     with st.container(key="escena_portada"):
         components.html(escenas.portada(CIELO_PORTADA, hoy, semana_futura("Colima")), height=760)
@@ -88,7 +87,6 @@ def pantalla_portada():
 
 # ---------- 1. ¿Donde? ----------
 def pantalla_donde():
-    st.html(estilo.css(CIELO_UI))
     with st.container(key="volver_donde"):
         st.button("← Inicio", on_click=ir, args=("portada",))
     st.html(estilo.encabezado("¿Dónde será tu evento?", "Elige el municipio. En Colima no llueve igual en la costa, "
@@ -107,7 +105,6 @@ def pantalla_donde():
 
 # ---------- 2. ¿Cuando? ----------
 def pantalla_cuando():
-    st.html(estilo.css(CIELO_UI))
     with st.container(key="volver_cuando"):
         st.button("← Cambiar municipio", on_click=ir, args=("donde",))
     st.html(estilo.encabezado("¿Cuándo es tu evento?", "Toca un día de esta semana o elige una fecha más adelante.",
@@ -139,7 +136,6 @@ def _num(valor, formato="{:.0f}"):
 
 def pantalla_resultado():
     f = datos.ficha_evento(estado.municipio, estado.fecha, siete, oro)
-    st.html(estilo.css(f["cielo"]))
     base = ("Basado en el pronóstico de los próximos 7 días (Open-Meteo)." if f["fuente"] == "pronóstico" else
             "La fecha está a más de 7 días: basado en lo que pasó ese mes en años anteriores." if f["fuente"] else "")
     lugar = f"{estado.municipio} · {f['zona']} · {datos.fecha_corta(estado.fecha)} {estado.fecha.year}"
@@ -173,7 +169,6 @@ def pantalla_resultado():
 # ---------- 4. Tablero completo ----------
 def pantalla_tablero():
     cielo = CIELO_UI
-    st.html(estilo.css(cielo))
     with st.container(key="volver_tablero"):
         st.button("← Inicio", on_click=ir, args=("portada",))
     st.html(estilo.encabezado("Tablero del observatorio", "El clima de los 10 municipios de Colima: la semana, los "
@@ -358,12 +353,14 @@ def pantalla_tablero():
     st.html(estilo.pie(escenas.creditos_html()))
 
 
-FONDO_DE = {"donde": CIELO_UI, "cuando": CIELO_UI, "tablero": CIELO_UI}
+# Estilos al nivel principal de la pagina (dentro de un contenedor, Streamlit puede no aplicarlos a toda la app)
+CIELO_DE = {"portada": CIELO_PORTADA, "donde": CIELO_UI, "cuando": CIELO_UI, "tablero": CIELO_UI}
 if estado.pantalla == "resultado":
-    FONDO_DE["resultado"] = datos.ficha_evento(estado.municipio, estado.fecha, siete, oro)["cielo"]
-if estado.pantalla in FONDO_DE:
+    CIELO_DE["resultado"] = datos.ficha_evento(estado.municipio, estado.fecha, siete, oro)["cielo"]
+st.html(estilo.css(CIELO_DE[estado.pantalla]))
+if estado.pantalla != "portada":
     with st.container(key="fondo"):
-        components.html(escenas.fondo(FONDO_DE[estado.pantalla]), height=0)
+        components.html(escenas.fondo(CIELO_DE[estado.pantalla]), height=0)
 
 with st.container(key=f"pantalla_{estado.pantalla}"):
     {"portada": pantalla_portada, "donde": pantalla_donde, "cuando": pantalla_cuando,
