@@ -1,10 +1,10 @@
-# Tema del tablero "cielo de Colima" (los colores tambien estan en tablero/estilo.py)
+# Tema base del tablero "Cielo de Colima". Los colores que cambian con el clima estan en tablero/estilo.py (CIELOS).
 [theme]
-base = "dark"
-primaryColor = "#5AA9FF"
-backgroundColor = "#070B16"
-secondaryBackgroundColor = "#0E1526"
-textColor = "#E8ECF5"
+base = "light"
+primaryColor = "#1663C7"
+backgroundColor = "#EEF4FB"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#0B1D33"
 font = "sans serif"
 
 [client]

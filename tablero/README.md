@@ -5,7 +5,8 @@ Página pública del observatorio: https://clima-eventos-colima.streamlit.app/
 - `app.py`: arma la experiencia por pantallas (portada animada → ¿dónde? → ¿cuándo? → resultado → tablero completo). Con `?vista=tablero` en la dirección se abre directo el tablero completo.
 - `datos.py`: lee los datos que GitHub Actions actualiza y calcula todas las cifras que se muestran.
 - `estilo.py`: solo presentación (colores, letras, iconos SVG, ilustraciones y CSS). No calcula cifras.
-- `escenas.py`: portada y resultado a pantalla completa (foto + lluvia, relámpagos, niebla o sol animados en canvas).
+- `escenas.py`: portada y resultado a pantalla completa (foto de Colima + cielo animado en canvas).
+- `DESIGN.md`: sistema de diseño "Cielo vivo" (colores por clima, letras, componentes y reglas).
 - `assets/CREDITOS.md`: autor, enlace y licencia de cada foto.
 - `../.streamlit/config.toml`: tema oscuro de Streamlit.
 

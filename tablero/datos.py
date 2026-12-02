@@ -257,3 +257,94 @@ def cargar_lugares(raiz=RAIZ):
         return pd.DataFrame(columns=["osm_id", "nombre", "categoria", "lat", "lon", "municipio", "municipio_nombre",
                                      "zona", "archivo_bronce", "captura_utc"])
     return pd.read_csv(ruta)
+
+
+# ---------------- Rediseno "Cielo vivo": cifras para las tarjetas (no cambia ningun calculo anterior) ----------------
+
+CIELO_DE_NIVEL = {"bajo": "despejado", "medio": "nublado", "alto": "tormenta", None: "nublado"}
+DECISION = {"bajo": "Buen día para tu evento", "medio": "Podría llover en tu evento",
+            "alto": "Lluvia probable en tu evento",
+            None: "Sin datos suficientes"}
+UMBRAL_VIENTO_KMH = 25    # a partir de aqui conviene amarrar lonas y toldos
+UMBRAL_CALOR_C = 32       # a partir de aqui conviene sombra e hidratacion
+
+
+def cielo_de_mm(mm):
+    """Tipo de cielo para la interfaz segun la lluvia de un dia (mismos cortes que consultar_evento)."""
+    if mm is None or pd.isna(mm) or mm < 1:
+        return "despejado"
+    return "nublado" if mm < 10 else "tormenta"
+
+
+def semana_de(nombre_municipio, siete):
+    """Los 7 dias de pronostico de un municipio como lista de dicts listos para mostrar."""
+    if siete.empty:
+        return []
+    s = siete[siete["municipio"] == nombre_municipio].sort_values("fecha")
+    return [{"fecha": str(f)[:10], "dia": fecha_corta(f).split(" ", 1)[0], "num": fecha_corta(f).split(" ", 1)[1],
+             "mm": float(mm), "tmax": float(t), "viento": float(v), "cielo": cielo_de_mm(mm)}
+            for f, mm, t, v in zip(s["fecha"], s["lluvia_mm"], s["tmax_c"], s["viento_max_kmh"])]
+
+
+def hoy_en(nombre_municipio, siete, hoy=None):
+    """El dia de hoy (o el primero disponible) del pronostico de un municipio."""
+    semana = semana_de(nombre_municipio, siete)
+    if not semana:
+        return None
+    hoy = str(pd.Timestamp(hoy or pd.Timestamp.now(tz="America/Mexico_City").date()).date())
+    return next((d for d in semana if d["fecha"] == hoy), semana[0])
+
+
+def clima_del_mes(oro, municipio, mes_num):
+    """Promedios historicos de un mes del ano en un municipio (clave): temperatura maxima y viento."""
+    h = oro[(oro["municipio"] == municipio) & oro["mes_completo"]]
+    h = h[pd.PeriodIndex(h["mes"], freq="M").month == mes_num]
+    if h.empty:
+        return None
+    return {"tmax": float(h["tmax_media_c"].mean()), "viento": float(h["viento_max_medio_kmh"].mean())}
+
+
+def ficha_evento(nombre_municipio, fecha, siete, oro):
+    """Todo lo que muestra la pantalla de resultado. Usa consultar_evento para el nivel y la frase."""
+    r = consultar_evento(nombre_municipio, fecha, siete, oro)
+    fecha = pd.Timestamp(fecha)
+    clave = CLAVE[nombre_municipio]
+    ficha = {**r, "municipio": nombre_municipio, "zona": ZONA[nombre_municipio], "cielo": CIELO_DE_NIVEL[r["nivel"]],
+             "decision": DECISION[r["nivel"]], "mes": MESES[fecha.month - 1]}
+    h = historia_mes(oro, clave, fecha.month)
+    m = clima_del_mes(oro, clave, fecha.month)
+    if r["fuente"] == "pronóstico":
+        dia = next(d for d in semana_de(nombre_municipio, siete) if d["fecha"] == str(fecha.date()))
+        ficha.update(lluvia_mm=dia["mm"], tmax=dia["tmax"], viento=dia["viento"],
+                     lluvia_etiqueta="Lluvia esperada ese día", temp_etiqueta="Máxima ese día",
+                     viento_etiqueta="Viento máximo ese día")
+    else:
+        ficha.update(lluvia_mm=h["lluvia_mm"] if h else None, tmax=m["tmax"] if m else None,
+                     viento=m["viento"] if m else None, lluvia_etiqueta=f"Lluvia normal en {ficha['mes']}",
+                     temp_etiqueta=f"Máxima normal en {ficha['mes']}",
+                     viento_etiqueta=f"Viento normal en {ficha['mes']}")
+    ficha["dias_lluvia"] = h["dias_lluvia"] if h else None
+    ficha["dias_mes"] = fecha.days_in_month
+    ficha["probabilidad"] = h["probabilidad"] if h else None
+    ficha["anios"] = h["anios"] if h else None
+    ficha["preparar"] = que_preparar(r["nivel"], ficha["tmax"], ficha["viento"], ficha["zona"])
+    return ficha
+
+
+def que_preparar(nivel, tmax, viento, zona):
+    """Recomendaciones para el negocio a partir de las cifras (reglas sencillas y explicitas)."""
+    lista = []
+    if nivel == "alto":
+        lista.append(("toldo", "Reserva toldo para todo el montaje y un plan B techado."))
+    elif nivel == "medio":
+        lista.append(("toldo", "Ten un toldo listo para montar si cambia el pronóstico."))
+    else:
+        lista.append(("sol", "No hace falta toldo por lluvia."))
+    if viento is not None and viento >= UMBRAL_VIENTO_KMH:
+        lista.append(("viento", f"Viento de unos {viento:.0f} km/h: amarra bien lonas y toldos."))
+    if tmax is not None and tmax >= UMBRAL_CALOR_C:
+        lista.append(("termometro", f"Calor de unos {tmax:.0f} °C: sombra e hidratación para los invitados."))
+    if zona == "costa":
+        lista.append(("noche", "En la costa las noches son más calientes: considera ventiladores."))
+    lista.append(("calendario", "Una semana antes, revisa el pronóstico de 7 días."))
+    return lista
