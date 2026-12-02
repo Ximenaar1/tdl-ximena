@@ -14,21 +14,22 @@ Horas en UTC. Meta (objetivo 1 de E0): disponibilidad >= 95 %.
 ## Resultados
 | Periodo | Ventana (UTC) | Corridas exitosas | Peticiones ok | Fallas | MTBF | MTTR | Disponibilidad (cumple meta) |
 |---|---|---|---|---|---|---|---|
-| Periodo completo | 2026-11-11 22:34 a 2026-12-01 01:57 | 35/44 (79.5 %) | 968/1291 (75.0 %) | 3 | 126.4 h | 26.75 h | 82.53 % (no) |
-| Desde la correccion (14-nov) | 2026-11-14 05:13 a 2026-12-01 01:57 | 35/38 (92.1 %) | 968/971 (99.7 %) | 3 | 126.4 h | 8.53 h | 93.68 % (no) |
-| Ultimos 14 dias | 2026-11-17 07:51 a 2026-12-01 01:57 | 27/29 (93.1 %) | 708/710 (99.7 %) | 2 | 152.3 h | 12.7 h | 92.3 % (no) |
+| Periodo completo | 2026-11-11 22:34 a 2026-12-02 02:19 | 35/45 (77.8 %) | 990/1321 (74.9 %) | 4 | 100.9 h | 20.07 h | 83.41 % (no) |
+| Desde la correccion (14-nov) | 2026-11-14 05:13 a 2026-12-02 02:19 | 35/39 (89.7 %) | 990/1001 (98.9 %) | 4 | 100.9 h | 6.4 h | 94.03 % (no) |
+| Ultimos 14 dias | 2026-11-18 07:23 a 2026-12-02 02:19 | 25/28 (89.3 %) | 690/700 (98.6 %) | 3 | 101.8 h | 8.48 h | 92.31 % (no) |
 | Antes de la entrega E1 (hasta 13-nov 17:59) | 2026-11-11 22:34 a 2026-11-13 19:39 | 0/6 (0.0 %) | 0/320 (0.0 %) | 1 | 0.0 h | 45.08 h | 0.0 % (no) |
 
 Episodios de falla en el periodo completo:
 - 2026-11-11 22:34 -> 2026-11-14 05:24: 54.84 h
 - 2026-11-25 08:29 -> 2026-11-25 21:40: 13.18 h
 - 2026-11-28 07:45 -> 2026-11-28 19:59: 12.23 h
+- 2026-12-02 02:18 -> None: 0.02 h
 
 Programacion: el cron pide una corrida cada 6 h
-(75 horarios desde la primera corrida incremental), pero GitHub ejecuto
-40 corridas incrementales: GitHub Actions no garantiza las ejecuciones
+(79 horarios desde la primera corrida incremental), pero GitHub ejecuto
+41 corridas incrementales: GitHub Actions no garantiza las ejecuciones
 programadas y omite o retrasa algunas cuando tiene alta demanda.
 Desde la correccion: 34 corridas incrementales exitosas de
-68 horarios del cron
-(50.0 %).
+72 horarios del cron
+(47.2 %).
 Todas las corridas que GitHub si ejecuto desde entonces terminaron bien; las faltantes nunca se iniciaron.

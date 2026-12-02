@@ -1290,3 +1290,33 @@ timestamp_utc,run_id,modo,fuente,municipio,resultado,http_status,bytes,segundos,
 2026-12-01T01:57:41+00:00,46557289978,incremental,openmeteo_archive,villa_alvarez,ok,200,1402,1.92,"robots.txt Disallow (dirigido a crawlers); API documentada, uso autorizado 2026-11-12"
 2026-12-01T01:57:43+00:00,46557289978,incremental,openmeteo_forecast,villa_alvarez,ok,200,1024,0.01,"robots.txt Disallow (dirigido a crawlers); API documentada, uso autorizado 2026-11-12"
 2026-12-01T01:57:43+00:00,46557289978,incremental,nasa_power,villa_alvarez,ok,200,1731,0.24,"robots.txt Disallow (dirigido a crawlers); API documentada, uso autorizado 2026-11-12"
+2026-12-02T02:18:31+00:00,46793970541,incremental,openmeteo_archive,armeria,ok,200,1405,26.59,"robots.txt Disallow (dirigido a crawlers); API documentada, uso autorizado 2026-11-12"
+2026-12-02T02:18:57+00:00,46793970541,incremental,openmeteo_forecast,armeria,ok,200,1029,0.24,"robots.txt Disallow (dirigido a crawlers); API documentada, uso autorizado 2026-11-12"
+2026-12-02T02:18:58+00:00,46793970541,incremental,nasa_power,armeria,ok,200,1725,0.43,"robots.txt Disallow (dirigido a crawlers); API documentada, uso autorizado 2026-11-12"
+2026-12-02T02:18:58+00:00,46793970541,incremental,openmeteo_archive,colima,error,,0,8.83,Expecting value: line 1 column 1 (char 0)
+2026-12-02T02:19:07+00:00,46793970541,incremental,openmeteo_forecast,colima,ok,200,1026,0.05,"robots.txt Disallow (dirigido a crawlers); API documentada, uso autorizado 2026-11-12"
+2026-12-02T02:19:07+00:00,46793970541,incremental,nasa_power,colima,ok,200,1724,0.37,"robots.txt Disallow (dirigido a crawlers); API documentada, uso autorizado 2026-11-12"
+2026-12-02T02:19:07+00:00,46793970541,incremental,openmeteo_archive,comala,error,,0,5.36,Expecting value: line 1 column 1 (char 0)
+2026-12-02T02:19:13+00:00,46793970541,incremental,openmeteo_forecast,comala,ok,200,1025,0.05,"robots.txt Disallow (dirigido a crawlers); API documentada, uso autorizado 2026-11-12"
+2026-12-02T02:19:13+00:00,46793970541,incremental,nasa_power,comala,ok,200,1723,0.34,"robots.txt Disallow (dirigido a crawlers); API documentada, uso autorizado 2026-11-12"
+2026-12-02T02:19:13+00:00,46793970541,incremental,openmeteo_archive,coquimatlan,error,,0,12.88,Expecting value: line 1 column 1 (char 0)
+2026-12-02T02:19:26+00:00,46793970541,incremental,openmeteo_forecast,coquimatlan,ok,200,1027,0.05,"robots.txt Disallow (dirigido a crawlers); API documentada, uso autorizado 2026-11-12"
+2026-12-02T02:19:26+00:00,46793970541,incremental,nasa_power,coquimatlan,ok,200,1723,0.34,"robots.txt Disallow (dirigido a crawlers); API documentada, uso autorizado 2026-11-12"
+2026-12-02T02:19:26+00:00,46793970541,incremental,openmeteo_archive,cuauhtemoc,error,,0,5.46,Expecting value: line 1 column 1 (char 0)
+2026-12-02T02:19:32+00:00,46793970541,incremental,openmeteo_forecast,cuauhtemoc,ok,200,1027,0.05,"robots.txt Disallow (dirigido a crawlers); API documentada, uso autorizado 2026-11-12"
+2026-12-02T02:19:32+00:00,46793970541,incremental,nasa_power,cuauhtemoc,ok,200,1723,0.31,"robots.txt Disallow (dirigido a crawlers); API documentada, uso autorizado 2026-11-12"
+2026-12-02T02:19:32+00:00,46793970541,incremental,openmeteo_archive,ixtlahuacan,ok,200,1400,3.86,"robots.txt Disallow (dirigido a crawlers); API documentada, uso autorizado 2026-11-12"
+2026-12-02T02:19:36+00:00,46793970541,incremental,openmeteo_forecast,ixtlahuacan,ok,200,1028,0.05,"robots.txt Disallow (dirigido a crawlers); API documentada, uso autorizado 2026-11-12"
+2026-12-02T02:19:36+00:00,46793970541,incremental,nasa_power,ixtlahuacan,ok,200,1723,0.36,"robots.txt Disallow (dirigido a crawlers); API documentada, uso autorizado 2026-11-12"
+2026-12-02T02:19:36+00:00,46793970541,incremental,openmeteo_archive,manzanillo,error,,0,3.12,Expecting value: line 1 column 1 (char 0)
+2026-12-02T02:19:40+00:00,46793970541,incremental,openmeteo_forecast,manzanillo,ok,200,1028,0.05,"robots.txt Disallow (dirigido a crawlers); API documentada, uso autorizado 2026-11-12"
+2026-12-02T02:19:40+00:00,46793970541,incremental,nasa_power,manzanillo,ok,200,1725,0.39,"robots.txt Disallow (dirigido a crawlers); API documentada, uso autorizado 2026-11-12"
+2026-12-02T02:19:40+00:00,46793970541,incremental,openmeteo_archive,minatitlan,error,,0,5.57,Expecting value: line 1 column 1 (char 0)
+2026-12-02T02:19:46+00:00,46793970541,incremental,openmeteo_forecast,minatitlan,ok,200,1027,0.05,"robots.txt Disallow (dirigido a crawlers); API documentada, uso autorizado 2026-11-12"
+2026-12-02T02:19:46+00:00,46793970541,incremental,nasa_power,minatitlan,ok,200,1724,0.35,"robots.txt Disallow (dirigido a crawlers); API documentada, uso autorizado 2026-11-12"
+2026-12-02T02:19:46+00:00,46793970541,incremental,openmeteo_archive,tecoman,error,,0,7.77,Expecting value: line 1 column 1 (char 0)
+2026-12-02T02:19:54+00:00,46793970541,incremental,openmeteo_forecast,tecoman,ok,200,1027,0.05,"robots.txt Disallow (dirigido a crawlers); API documentada, uso autorizado 2026-11-12"
+2026-12-02T02:19:54+00:00,46793970541,incremental,nasa_power,tecoman,ok,200,1725,0.36,"robots.txt Disallow (dirigido a crawlers); API documentada, uso autorizado 2026-11-12"
+2026-12-02T02:19:54+00:00,46793970541,incremental,openmeteo_archive,villa_alvarez,error,,0,4.63,Expecting value: line 1 column 1 (char 0)
+2026-12-02T02:19:59+00:00,46793970541,incremental,openmeteo_forecast,villa_alvarez,ok,200,1025,0.05,"robots.txt Disallow (dirigido a crawlers); API documentada, uso autorizado 2026-11-12"
+2026-12-02T02:19:59+00:00,46793970541,incremental,nasa_power,villa_alvarez,ok,200,1722,0.35,"robots.txt Disallow (dirigido a crawlers); API documentada, uso autorizado 2026-11-12"
