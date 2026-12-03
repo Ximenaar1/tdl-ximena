@@ -1,21 +1,21 @@
 {
   "completo": {
     "desde": "2026-11-11 22:34:35+00:00",
-    "hasta": "2026-12-02 02:19:59+00:00",
-    "corridas": 45,
-    "corridas_exitosas": 35,
-    "tasa_exito_corridas": 77.8,
-    "peticiones": 1321,
-    "peticiones_ok": 990,
-    "tasa_exito_peticiones": 74.9,
-    "horas_observadas": 483.8,
+    "hasta": "2026-12-03 07:11:05+00:00",
+    "corridas": 46,
+    "corridas_exitosas": 36,
+    "tasa_exito_corridas": 78.3,
+    "peticiones": 1351,
+    "peticiones_ok": 1020,
+    "tasa_exito_peticiones": 75.5,
+    "horas_observadas": 512.6,
     "horas_funcionando": 403.5,
-    "horas_caido": 80.27,
+    "horas_caido": 109.12,
     "fallas": 4,
-    "falla_abierta": true,
+    "falla_abierta": false,
     "MTBF_h": 100.9,
-    "MTTR_h": 20.07,
-    "disponibilidad": 83.41,
+    "MTTR_h": 27.28,
+    "disponibilidad": 78.71,
     "episodios": [
       {
         "inicio": "2026-11-11 22:34:35+00:00",
@@ -34,28 +34,28 @@
       },
       {
         "inicio": "2026-12-02 02:18:31+00:00",
-        "reparada": "None",
-        "horas": 0.02
+        "reparada": "2026-12-03 07:11:05+00:00",
+        "horas": 28.88
       }
     ]
   },
   "desde_correccion": {
     "desde": "2026-11-14 05:13:52+00:00",
-    "hasta": "2026-12-02 02:19:59+00:00",
-    "corridas": 39,
-    "corridas_exitosas": 35,
-    "tasa_exito_corridas": 89.7,
-    "peticiones": 1001,
-    "peticiones_ok": 990,
+    "hasta": "2026-12-03 07:11:05+00:00",
+    "corridas": 40,
+    "corridas_exitosas": 36,
+    "tasa_exito_corridas": 90.0,
+    "peticiones": 1031,
+    "peticiones_ok": 1020,
     "tasa_exito_peticiones": 98.9,
-    "horas_observadas": 429.1,
+    "horas_observadas": 458.0,
     "horas_funcionando": 403.5,
-    "horas_caido": 25.62,
+    "horas_caido": 54.47,
     "fallas": 4,
-    "falla_abierta": true,
+    "falla_abierta": false,
     "MTBF_h": 100.9,
-    "MTTR_h": 6.4,
-    "disponibilidad": 94.03,
+    "MTTR_h": 13.62,
+    "disponibilidad": 88.11,
     "episodios": [
       {
         "inicio": "2026-11-14 05:13:52+00:00",
@@ -74,28 +74,28 @@
       },
       {
         "inicio": "2026-12-02 02:18:31+00:00",
-        "reparada": "None",
-        "horas": 0.02
+        "reparada": "2026-12-03 07:11:05+00:00",
+        "horas": 28.88
       }
     ]
   },
   "ultimos_14_dias": {
-    "desde": "2026-11-18 07:23:56+00:00",
-    "hasta": "2026-12-02 02:19:59+00:00",
-    "corridas": 28,
-    "corridas_exitosas": 25,
-    "tasa_exito_corridas": 89.3,
-    "peticiones": 700,
-    "peticiones_ok": 690,
+    "desde": "2026-11-19 07:21:35+00:00",
+    "hasta": "2026-12-03 07:11:05+00:00",
+    "corridas": 27,
+    "corridas_exitosas": 24,
+    "tasa_exito_corridas": 88.9,
+    "peticiones": 690,
+    "peticiones_ok": 680,
     "tasa_exito_peticiones": 98.6,
-    "horas_observadas": 330.9,
-    "horas_funcionando": 305.5,
-    "horas_caido": 25.43,
+    "horas_observadas": 335.8,
+    "horas_funcionando": 281.5,
+    "horas_caido": 54.28,
     "fallas": 3,
-    "falla_abierta": true,
-    "MTBF_h": 101.8,
-    "MTTR_h": 8.48,
-    "disponibilidad": 92.31,
+    "falla_abierta": false,
+    "MTBF_h": 93.8,
+    "MTTR_h": 18.09,
+    "disponibilidad": 83.84,
     "episodios": [
       {
         "inicio": "2026-11-25 08:29:47+00:00",
@@ -109,8 +109,8 @@
       },
       {
         "inicio": "2026-12-02 02:18:31+00:00",
-        "reparada": "None",
-        "horas": 0.02
+        "reparada": "2026-12-03 07:11:05+00:00",
+        "horas": 28.88
       }
     ]
   },
@@ -140,12 +140,12 @@
     ]
   },
   "cron": {
-    "incrementales_ejecutadas": 41,
-    "horarios_del_cron": 79,
+    "incrementales_ejecutadas": 42,
+    "horarios_del_cron": 84,
     "desde_correccion": {
-      "horarios_del_cron": 72,
-      "incrementales_exitosas": 34,
-      "porcentaje": 47.2
+      "horarios_del_cron": 77,
+      "incrementales_exitosas": 35,
+      "porcentaje": 45.5
     }
   },
   "corridas": [
@@ -508,6 +508,14 @@
       "peticiones": 30,
       "ok": 22,
       "exitosa": false
+    },
+    {
+      "run_id": 47055727660,
+      "inicio": "2026-12-03 07:10:48+00:00",
+      "modo": "incremental",
+      "peticiones": 30,
+      "ok": 30,
+      "exitosa": true
     }
   ]
 }
