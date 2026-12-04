@@ -1,21 +1,21 @@
 {
   "completo": {
     "desde": "2026-11-11 22:34:35+00:00",
-    "hasta": "2026-12-04 07:53:50+00:00",
-    "corridas": 47,
-    "corridas_exitosas": 37,
-    "tasa_exito_corridas": 78.7,
-    "peticiones": 1381,
-    "peticiones_ok": 1050,
-    "tasa_exito_peticiones": 76.0,
-    "horas_observadas": 537.3,
-    "horas_funcionando": 428.2,
+    "hasta": "2026-12-04 20:47:46+00:00",
+    "corridas": 48,
+    "corridas_exitosas": 38,
+    "tasa_exito_corridas": 79.2,
+    "peticiones": 1411,
+    "peticiones_ok": 1080,
+    "tasa_exito_peticiones": 76.5,
+    "horas_observadas": 550.2,
+    "horas_funcionando": 441.1,
     "horas_caido": 109.12,
     "fallas": 4,
     "falla_abierta": false,
-    "MTBF_h": 107.0,
+    "MTBF_h": 110.3,
     "MTTR_h": 27.28,
-    "disponibilidad": 79.69,
+    "disponibilidad": 80.17,
     "episodios": [
       {
         "inicio": "2026-11-11 22:34:35+00:00",
@@ -41,21 +41,21 @@
   },
   "desde_correccion": {
     "desde": "2026-11-14 05:13:52+00:00",
-    "hasta": "2026-12-04 07:53:50+00:00",
-    "corridas": 41,
-    "corridas_exitosas": 37,
-    "tasa_exito_corridas": 90.2,
-    "peticiones": 1061,
-    "peticiones_ok": 1050,
+    "hasta": "2026-12-04 20:47:46+00:00",
+    "corridas": 42,
+    "corridas_exitosas": 38,
+    "tasa_exito_corridas": 90.5,
+    "peticiones": 1091,
+    "peticiones_ok": 1080,
     "tasa_exito_peticiones": 99.0,
-    "horas_observadas": 482.7,
-    "horas_funcionando": 428.2,
+    "horas_observadas": 495.6,
+    "horas_funcionando": 441.1,
     "horas_caido": 54.47,
     "fallas": 4,
     "falla_abierta": false,
-    "MTBF_h": 107.0,
+    "MTBF_h": 110.3,
     "MTTR_h": 13.62,
-    "disponibilidad": 88.72,
+    "disponibilidad": 89.01,
     "episodios": [
       {
         "inicio": "2026-11-14 05:13:52+00:00",
@@ -80,22 +80,22 @@
     ]
   },
   "ultimos_14_dias": {
-    "desde": "2026-11-20 20:12:28+00:00",
-    "hasta": "2026-12-04 07:53:50+00:00",
+    "desde": "2026-11-21 07:02:23+00:00",
+    "hasta": "2026-12-04 20:47:46+00:00",
     "corridas": 25,
     "corridas_exitosas": 22,
     "tasa_exito_corridas": 88.0,
-    "peticiones": 660,
-    "peticiones_ok": 650,
+    "peticiones": 670,
+    "peticiones_ok": 660,
     "tasa_exito_peticiones": 98.5,
-    "horas_observadas": 323.7,
-    "horas_funcionando": 269.4,
+    "horas_observadas": 325.8,
+    "horas_funcionando": 271.5,
     "horas_caido": 54.28,
     "fallas": 3,
     "falla_abierta": false,
-    "MTBF_h": 89.8,
+    "MTBF_h": 90.5,
     "MTTR_h": 18.09,
-    "disponibilidad": 83.23,
+    "disponibilidad": 83.34,
     "episodios": [
       {
         "inicio": "2026-11-25 08:29:47+00:00",
@@ -140,12 +140,12 @@
     ]
   },
   "cron": {
-    "incrementales_ejecutadas": 43,
-    "horarios_del_cron": 88,
+    "incrementales_ejecutadas": 44,
+    "horarios_del_cron": 90,
     "desde_correccion": {
-      "horarios_del_cron": 81,
-      "incrementales_exitosas": 36,
-      "porcentaje": 44.4
+      "horarios_del_cron": 83,
+      "incrementales_exitosas": 37,
+      "porcentaje": 44.6
     }
   },
   "corridas": [
@@ -520,6 +520,14 @@
     {
       "run_id": 47292793648,
       "inicio": "2026-12-04 07:53:34+00:00",
+      "modo": "incremental",
+      "peticiones": 30,
+      "ok": 30,
+      "exitosa": true
+    },
+    {
+      "run_id": 47422040409,
+      "inicio": "2026-12-04 20:47:30+00:00",
       "modo": "incremental",
       "peticiones": 30,
       "ok": 30,
