@@ -1,6 +1,6 @@
-Verificacion robots.txt - 2026-12-06T07:27:38+00:00
+Verificacion robots.txt - 2026-12-06T20:28:08+00:00
 
 archive-api.open-meteo.com: HTTP 200; ruta /v1/archive permitida: False -> API REST documentada; se usa con autorizacion del docente (2026-11-12). Terminos: https://open-meteo.com/en/terms
 api.open-meteo.com: HTTP 200; ruta /v1/forecast permitida: False -> API REST documentada; se usa con autorizacion del docente (2026-11-12). Terminos: https://open-meteo.com/en/terms
 power.larc.nasa.gov: HTTP 200; ruta /api/temporal/daily/point permitida: False -> API REST documentada; se usa con autorizacion del docente (2026-11-12). Terminos: https://power.larc.nasa.gov/docs/
-overpass-api.de: HTTP error; ruta /api/interpreter permitida: sin robots.txt valido (revisar manualmente)
+overpass-api.de: HTTP 200; ruta /api/interpreter permitida: False

@@ -1,16 +1,16 @@
 # Reporte del pipeline Bronce -> Plata -> Oro
 
-Generado automaticamente el 2026-12-06T07:27:57+00:00 por `python -m pipeline.ejecutar`.
+Generado automaticamente el 2026-12-06T20:28:27+00:00 por `python -m pipeline.ejecutar`.
 
 ## Lectura y duplicados
 | Fuente | Registros leidos | Duplicados eliminados (se conserva la captura mas reciente) | Registros unicos |
 |---|---|---|---|
-| Open-Meteo (principal) | 24058 | 2468 | 21590 |
-| NASA POWER (comparacion) | 25670 | 4020 | 21650 |
+| Open-Meteo (principal) | 24198 | 2608 | 21590 |
+| NASA POWER (comparacion) | 25770 | 4120 | 21650 |
 
 ## Valores faltantes
 Open-Meteo: 0 faltantes en las variables principales.
-NASA POWER marca con -999 los dias que aun no procesa. En los archivos crudos hay 970 dias con -999 en lluvia; al conservar solo la captura mas reciente de cada dia quedan 40 (las capturas posteriores ya traen el dato). Faltantes finales por variable: {'nasa_tmax_c': 40, 'nasa_tmin_c': 40, 'nasa_lluvia_mm': 40, 'nasa_viento_max_kmh': 40, 'nasa_radiacion_mj_m2': 70}.
+NASA POWER marca con -999 los dias que aun no procesa. En los archivos crudos hay 1010 dias con -999 en lluvia; al conservar solo la captura mas reciente de cada dia quedan 40 (las capturas posteriores ya traen el dato). Faltantes finales por variable: {'nasa_tmax_c': 40, 'nasa_tmin_c': 40, 'nasa_lluvia_mm': 40, 'nasa_viento_max_kmh': 40, 'nasa_radiacion_mj_m2': 70}.
 De los dias de NASA de los ultimos 30 dias falta el 11.1 %; de los anteriores, el 0.0 %.
 El faltante depende de la fecha (NASA publica con retraso), por lo que se clasifica como **MAR** (falta por una variable observada, la antiguedad).
 Tratamiento: **no se rellena**; la serie principal (Open-Meteo) esta completa y NASA solo se usa para comparar.
