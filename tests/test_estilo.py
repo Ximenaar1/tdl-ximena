@@ -50,3 +50,10 @@ def test_fondo_animado_llueve_solo_si_no_esta_despejado():
     assert 'class="gotas"' in estilo.franja_semana([{**dia, "cielo": "tormenta"}])
     assert 'class="gotas"' not in estilo.franja_semana([{**dia, "mm": 0.0, "cielo": "despejado"}])
     assert 'class="contar" style="--meta:338"' in estilo.widget("gota", "Lluvia", "338", "mm")
+
+
+def test_css_sin_signo_menor_que():
+    """st.html borra todo el bloque de estilos si su texto contiene "<" (proteccion de DOMPurify)."""
+    for cielo in estilo.CIELOS:
+        css = estilo.css(cielo)
+        assert "<" not in css[len("<style>"):-len("</style>")]

@@ -11,7 +11,9 @@ permissions:
   contents: write
 
 concurrency:
-  group: captura
+  # Grupo propio: si compartiera el de la captura, una corrida en espera lo cancelaria (30-nov-2026).
+  # Los choques al guardar se resuelven con "git pull --rebase" antes del push.
+  group: geo
   cancel-in-progress: false
 
 jobs:

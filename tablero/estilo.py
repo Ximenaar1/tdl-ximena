@@ -220,7 +220,7 @@ p,li{line-height:1.55}
 @keyframes flotar{to{transform:translateX(1.2px)}}
 @keyframes caer{0%{transform:translateY(-2px);opacity:0}30%{opacity:1}100%{transform:translateY(3px);opacity:0}}
 /* ----- contadores ----- */
-@property --n{syntax:'<integer>';initial-value:0;inherits:false}
+@property --n{syntax:'\\3C integer\\3E';initial-value:0;inherits:false}
 .contar{animation:contar 1.6s cubic-bezier(.2,.7,.2,1) .2s forwards;counter-reset:n var(--n)}
 .contar::before{content:counter(n)}
 @keyframes contar{from{--n:0}to{--n:var(--meta)}}
@@ -265,6 +265,8 @@ p,li{line-height:1.55}
 
 
 def css(cielo="despejado"):
+    """CSS de la app para un tipo de cielo. OJO: no debe llevar el signo "<": el filtro de seguridad de st.html
+    (DOMPurify) borra completo un bloque <style> cuyo texto lo contenga."""
     t = CIELOS.get(cielo, CIELOS["despejado"])
     texto = _CSS
     for k in ("c1", "c2", "c3", "base", "texto", "suave", "tarjeta", "borde", "acento", "sombra"):
