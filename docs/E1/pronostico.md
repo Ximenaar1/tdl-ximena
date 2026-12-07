@@ -24,54 +24,68 @@ Correlacion cruzada de la lluvia del mes t con la variable k meses antes:
 
 ![correlacion cruzada](figuras/correlacion_cruzada.png)
 
-## 3. Cuatro modelos, dos escalas y seleccion por error en prueba
-Cada modelo se ajusto en dos escalas: **mm** (milimetros directos) y **log** (se modela log(1 + mm) y el pronostico se regresa a mm con exp(x) - 1). El error siempre se mide en mm sobre los 12 meses de prueba.
+## 3. Cuatro modelos, dos escalas, dos referencias y seleccion por validacion rodante
+Cada modelo se ajusto en dos escalas: **mm** (milimetros directos) y **log** (se modela log(1 + mm) y el pronostico se regresa a mm con exp(x) - 1). El error siempre se mide en mm.
 SARIMA: busqueda de ordenes por AIC en el entrenamiento, por escala; los 5 mejores: {'mm': [{'orden': '(0, 0, 0)', 'estacional': '(0, 1, 1, 12)', 'AIC': 558.6}, {'orden': '(0, 0, 0)', 'estacional': '(1, 1, 1, 12)', 'AIC': 559.2}, {'orden': '(1, 0, 0)', 'estacional': '(0, 1, 1, 12)', 'AIC': 560.4}, {'orden': '(0, 0, 1)', 'estacional': '(0, 1, 1, 12)', 'AIC': 560.4}, {'orden': '(1, 0, 0)', 'estacional': '(1, 1, 1, 12)', 'AIC': 561.1}], 'log': [{'orden': '(1, 0, 0)', 'estacional': '(1, 1, 1, 12)', 'AIC': 134.2}, {'orden': '(1, 0, 0)', 'estacional': '(0, 1, 1, 12)', 'AIC': 134.3}, {'orden': '(0, 0, 1)', 'estacional': '(1, 1, 1, 12)', 'AIC': 134.4}, {'orden': '(0, 0, 1)', 'estacional': '(0, 1, 1, 12)', 'AIC': 134.5}, {'orden': '(1, 0, 0)', 'estacional': '(1, 1, 0, 12)', 'AIC': 134.7}]}.
 
-| Modelo [escala] | MAE (mm) | RMSE (mm) | MAPE* | AIC (entrenamiento) |
-|---|---|---|---|---|
-| SARIMA(0, 0, 0)x(0, 1, 1, 12) [mm] | 44.1 | 69.5 | 74.5 % | 558.6 |
-| Holt-Winters (tendencia amortiguada + estacionalidad aditiva) [mm] | 50.0 | 76.0 | 81.0 % | 680.5 |
-| SARIMA(1, 0, 0)x(1, 1, 1, 12) [log] | 52.0 | 80.5 | 70.5 % | 134.2 |
-| Holt-Winters (tendencia amortiguada + estacionalidad aditiva) [log] | 56.0 | 91.7 | 70.0 % | 149.9 |
-| Suavizamiento exponencial simple [log] | 109.0 | 129.4 | 1431.4 % | 225.7 |
-| Suavizamiento exponencial simple [mm] | 117.0 | 141.4 | 1565.8 % | 740.6 |
-| Holt (tendencia) [mm] | 175.1 | 185.7 | 1954.7 % | 745.7 |
-| Holt (tendencia) [log] | 460.6 | 503.0 | 3077.5 % | 231.2 |
+**Modelos de referencia (baselines).** Un pronostico solo aporta si le gana a lo mas simple: el **ingenuo estacional**
+(este mes llovera lo mismo que el mismo mes del ano anterior) y la **climatologia** (llovera el promedio historico de
+ese mes). Se agregaron en la revision del 6-dic-2026.
+
+**Validacion de origen rodante.** Un solo periodo de prueba de 12 meses es poca evidencia: un ano raro cambia el
+ganador. Por eso cada modelo se evaluo en 13 cortes: el primero entrena hasta antes de
+2024-11 y el ultimo hasta antes de 2025-11 (la prueba original); en cada
+corte se pronostican los 12 meses siguientes. Limitacion: los ordenes SARIMA se eligieron con el entrenamiento
+original, que incluye datos de los primeros cortes.
+
+| Modelo [escala] | MAE rodante (mm, media ± desv.) | MAE ultimo corte (mm) | RMSE ultimo corte | MAPE* | AIC (entrenamiento) |
+|---|---|---|---|---|---|
+| Climatologia (promedio historico del mes) [mm] | 35.0 ± 6.2 | 49.3 | 78.3 | 75.5 % | — |
+| SARIMA(0, 0, 0)x(0, 1, 1, 12) [mm] | 35.3 ± 5.3 | 44.1 | 69.5 | 74.5 % | 558.6 |
+| Ingenuo estacional (mismo mes del ano anterior) [mm] | 43.2 ± 6.5 | 41.4 | 64.8 | 65.1 % | — |
+| Holt-Winters (tendencia amortiguada + estacionalidad aditiva) [mm] | 43.3 ± 6.7 | 50.0 | 76.0 | 81.0 % | 680.5 |
+| SARIMA(1, 0, 0)x(1, 1, 1, 12) [log] | 45.2 ± 6.0 | 52.0 | 80.5 | 70.5 % | 134.2 |
+| Holt-Winters (tendencia amortiguada + estacionalidad aditiva) [log] | 47.6 ± 6.6 | 56.0 | 91.7 | 70.0 % | 149.9 |
+| Suavizamiento exponencial simple [mm] | 138.5 ± 47.9 | 117.0 | 141.4 | 1565.8 % | 740.6 |
+| Suavizamiento exponencial simple [log] | 139.3 ± 52.3 | 109.0 | 129.4 | 1431.4 % | 225.7 |
+| Holt (tendencia) [mm] | 174.3 ± 93.2 | 175.1 | 185.7 | 1954.7 % | 745.7 |
+| Holt (tendencia) [log] | 478.1 ± 545.8 | 460.6 | 503.0 | 3077.5 % | 231.2 |
 
 \* MAPE calculado solo en los meses de prueba con lluvia real de 1 mm o mas (con 0 mm el porcentaje no existe).
 El AIC solo es comparable entre modelos de la misma familia y la misma escala; por eso la seleccion se hace con el error en prueba.
-Criterio de seleccion: **menor MAE**. Modelo ganador: **SARIMA(0, 0, 0)x(0, 1, 1, 12) [mm]**.
+Criterio de seleccion: **menor MAE rodante**. Modelo ganador: **Climatologia (promedio historico del mes) [mm]**.
+Modelos que superan al mejor baseline: **0** de 8.
+El ganador es un modelo de referencia: ningun modelo estadistico supero al pronostico mas simple con estos datos, y por eso se usa el baseline.
 
 ![comparacion](figuras/comparacion_modelos.png)
 
 ## 4. Pronostico a 12 meses (modelo ganador reajustado con toda la serie)
 | Mes | Pronostico (mm) | Intervalo de prediccion 95 % (mm) |
 |---|---|---|
-| 2026-11 | 22.9 | 0.0 a 200.8 |
-| 2026-12 | 12.9 | 0.0 a 190.8 |
-| 2027-01 | 10.1 | 0.0 a 187.9 |
-| 2027-02 | 6.3 | 0.0 a 184.1 |
-| 2027-03 | 3.7 | 0.0 a 181.6 |
-| 2027-04 | 1.4 | 0.0 a 179.3 |
-| 2027-05 | 18.2 | 0.0 a 196.1 |
-| 2027-06 | 225.3 | 47.5 a 403.2 |
-| 2027-07 | 208.1 | 30.2 a 386.0 |
-| 2027-08 | 228.7 | 50.8 a 406.6 |
-| 2027-09 | 275.3 | 97.4 a 453.2 |
-| 2027-10 | 201.1 | 23.2 a 379.0 |
+| 2026-11 | 26.4 | 0.0 a 107.8 |
+| 2026-12 | 11.7 | 0.0 a 26.4 |
+| 2027-01 | 5.8 | 0.0 a 21.1 |
+| 2027-02 | 6.0 | 0.0 a 37.1 |
+| 2027-03 | 1.3 | 0.0 a 10.4 |
+| 2027-04 | 0.5 | 0.0 a 4.0 |
+| 2027-05 | 12.0 | 0.0 a 47.9 |
+| 2027-06 | 248.0 | 0.0 a 709.6 |
+| 2027-07 | 265.6 | 43.4 a 487.8 |
+| 2027-08 | 307.8 | 0.0 a 660.1 |
+| 2027-09 | 324.3 | 6.7 a 642.0 |
+| 2027-10 | 193.5 | 0.0 a 476.8 |
 
 Los valores negativos se recortan a 0 porque no existe lluvia negativa. Escala del modelo ganador: **mm**.
 
 ![pronostico](figuras/pronostico.png)
 
 **Frases para el cliente:**
-- Para 2026-11 se esperan alrededor de 23 mm de lluvia en el municipio de Colima, con un rango probable de 0 a 201 mm.
-- Para el mes mas lluvioso del pronostico (2027-09) se esperan alrededor de 275 mm, con un rango probable de 97 a 453 mm: conviene reservar toldos y personal con anticipacion para esa temporada.
+- Para 2026-11 se esperan alrededor de 26 mm de lluvia en el municipio de Colima, con un rango probable de 0 a 108 mm.
+- Para el mes mas lluvioso del pronostico (2027-09) se esperan alrededor de 324 mm, con un rango probable de 7 a 642 mm: conviene reservar toldos y personal con anticipacion para esa temporada.
 
 ## 5. Diagnostico de residuos del modelo ganador
-- Ljung-Box (12 rezagos): estadistico 7.33, p = 0.8347 -> residuos autocorrelacionados: no.
-- Levene (primera vs segunda mitad): estadistico 0.87, p = 0.3541 -> varianza cambia: no.
+- Ljung-Box (12 rezagos): estadistico 6.69, p = 0.8775 -> residuos autocorrelacionados: no.
+- Levene (primera vs segunda mitad): estadistico 1.78, p = 0.1868 -> varianza cambia: no.
 - Shapiro-Wilk: estadistico 0.85, p = 0.0 -> residuos no normales: si.
 
 ![residuos](figuras/residuos.png)
@@ -86,6 +100,6 @@ Correccion: (1) los modelos ETS usan `initialization_method="heuristic"` (estado
 orden de las sumas no varie; (3) cada corrida guarda la huella de los datos y las versiones usadas, para fijarlas en
 `requirements.txt` y poder distinguir si un cambio de resultado viene de los datos o del software.
 
-- Huella de los datos (SHA-256 de `clima_municipio_mes.csv`): `1eb2016018266e940aafaaa2e6d7e5982014eb8e60b14e6fcfad23ce971040ea`
+- Huella de los datos (SHA-256 de `clima_municipio_mes.csv`): `10d6db1030a9ae94097862cbbfed9cc16f3beafac0248a8672a681d8f162300a`
 - Python 3.11.18; versiones: {'statsmodels': '0.15.0', 'pandas': '3.1.1', 'numpy': '2.4.6', 'scipy': '1.17.1', 'matplotlib': '3.11.2'}
-- Convergencia del optimizador por modelo: {'Suavizamiento exponencial simple [mm]': True, 'Holt (tendencia) [mm]': True, 'Holt-Winters (tendencia amortiguada + estacionalidad aditiva) [mm]': True, 'SARIMA(0, 0, 0)x(0, 1, 1, 12) [mm]': True, 'Suavizamiento exponencial simple [log]': True, 'Holt (tendencia) [log]': True, 'Holt-Winters (tendencia amortiguada + estacionalidad aditiva) [log]': True, 'SARIMA(1, 0, 0)x(1, 1, 1, 12) [log]': True}
+- Convergencia del optimizador por modelo: {'Suavizamiento exponencial simple [mm]': True, 'Holt (tendencia) [mm]': True, 'Holt-Winters (tendencia amortiguada + estacionalidad aditiva) [mm]': True, 'SARIMA(0, 0, 0)x(0, 1, 1, 12) [mm]': True, 'Suavizamiento exponencial simple [log]': True, 'Holt (tendencia) [log]': True, 'Holt-Winters (tendencia amortiguada + estacionalidad aditiva) [log]': True, 'SARIMA(1, 0, 0)x(1, 1, 1, 12) [log]': True, 'Ingenuo estacional (mismo mes del ano anterior) [mm]': None, 'Climatologia (promedio historico del mes) [mm]': None}
