@@ -16,10 +16,16 @@ python -m extractores.verificar_robots          # evidencia de robots.txt
 python -m extractores.captura --modo historico  # serie historica (primera vez)
 python -m extractores.captura --modo incremental
 python -m pipeline.verificar_bronce             # comprueba >= 36 meses por municipio
+python -m pipeline.ejecutar                     # Bronce -> Plata (Parquet) -> Oro, con puerta de calidad
+python -m calidad.iso                           # metricas ISO/IEC 25010 y 25012 (docs/E2/calidad-iso.md)
 python -m pytest -q
 ```
 
 La captura programada corre en GitHub Actions (`.github/workflows/captura.yml`, cada 6 horas).
-Entregas en `docs/E0/` (propuesta y ficha de entrega). Registros de calidad en `calidad/`.
+Entregas en `docs/E0/` a `docs/E4/` (cada una con su `ENTREGA.md`) y relatorías en `docs/relatoria-E*.md`.
+Registros de calidad en `calidad/`.
 
-Datos: Open-Meteo (CC BY 4.0) y NASA POWER. Ver `docs/E0/propuesta.md`.
+## Datos y licencia
+Fuentes: Open-Meteo (CC BY 4.0), NASA POWER y OpenStreetMap (ODbL). El conjunto publicado (`data/oro/`) es de
+licencia abierta **CC BY 4.0** ([data/LICENSE.md](data/LICENSE.md)); su hoja de datos está en
+[docs/E3/datasheet.md](docs/E3/datasheet.md).

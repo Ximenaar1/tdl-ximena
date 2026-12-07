@@ -1,0 +1,40 @@
+name: optimizacion
+
+# E3 · Optimizacion medida antes / despues: Plata en CSV comprimido contra Parquet (10 corridas + calentamiento).
+# Usa la copia local de Bronce del repositorio en una carpeta temporal: no hace peticiones externas ni toca data/.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "laboratorio/optimizacion.py"
+      - ".github/workflows/optimizacion.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: optimizacion
+  cancel-in-progress: false
+
+jobs:
+  optimizacion:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Medir antes (CSV) y despues (Parquet)
+        run: python -m laboratorio.optimizacion
+      - name: Guardar resultados en el repositorio
+        run: |
+          git config user.name "tdl-analisis-bot"
+          git config user.email "tdl-analisis-bot@users.noreply.github.com"
+          git add docs/E3/optimizacion.md docs/E3/optimizacion_corridas.csv
+          git diff --cached --quiet || git commit -m "optimizacion: E3 antes/despues (${GITHUB_RUN_ID})"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

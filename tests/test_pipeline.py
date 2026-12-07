@@ -98,3 +98,25 @@ def test_esquema_pandera_aprueba_plata(bronce):
     pytest.importorskip("pandera")
     r = ejecutar.correr(bronce)
     assert r["esquema_pandera"] is True
+
+
+# Cada una de las 7 reglas de la puerta de calidad, con un dato malo a proposito (auditoria del 6-dic-2026:
+# antes solo se probaba la regla "tmin mayor que tmax").
+_BUENO = {"fecha": pd.Timestamp("2024-07-01"), "municipio": "colima", "tmax_c": 30.0, "tmin_c": 20.0,
+          "lluvia_mm": 5.0, "viento_max_kmh": 15.0, "radiacion_mj_m2": 20.0}
+
+
+@pytest.mark.parametrize("cambio, motivo", [
+    ({"municipio": None}, "fecha o municipio vacio"),
+    ({"lluvia_mm": None}, "variable principal vacia"),
+    ({"tmin_c": 31.0}, "tmin mayor que tmax"),
+    ({"tmax_c": 55.0}, "temperatura fuera de rango"),
+    ({"lluvia_mm": -1.0}, "lluvia negativa o mayor a 500 mm"),
+    ({"viento_max_kmh": 300.0}, "viento fuera de rango"),
+    ({"radiacion_mj_m2": 45.0}, "radiacion fuera de rango"),
+])
+def test_cada_regla_manda_a_cuarentena_con_su_motivo(cambio, motivo):
+    datos = pd.DataFrame([_BUENO, {**_BUENO, **cambio}])
+    aprobados, cuarentena = pc.aplicar_reglas(datos)
+    assert len(aprobados) == 1 and len(cuarentena) == 1
+    assert motivo in cuarentena["motivo"].iloc[0]

@@ -52,30 +52,48 @@ def ya_capturado(raiz, p):
     return any(carpeta.glob(f"fecha_captura=*/{p['municipio']}_{p['inicio']}_{p['fin']}_*.json"))
 
 
-def ejecutar(modo, hoy=None, ext=None, raiz=RAIZ):
-    """Devuelve el numero de peticiones fallidas."""
+def _pedir(raiz, p, ext, run_id, modo, resultado_si_falla="error"):
+    """Una peticion con su fila de bitacora. Devuelve True si termino bien."""
+    t0 = time.time()
+    ahora = datetime.now(timezone.utc)
+    fila = dict(timestamp_utc=ahora.isoformat(timespec="seconds"), run_id=run_id, modo=modo,
+                fuente=p["fuente"], municipio=p["municipio"])
+    try:
+        r = ext.get(p["url"])
+        guardar_bronce(raiz, p, r, r.json(), run_id, modo, ahora)
+        fila.update(resultado="ok", http_status=r.status_code, bytes=len(r.content),
+                    mensaje=getattr(r, "nota_robots", ""))
+        bien = True
+    except Exception as e:  # se registra siempre: nada falla en silencio
+        fila.update(resultado=resultado_si_falla, http_status="", bytes=0,
+                    mensaje=str(e)[:200].replace("\n", " "))
+        bien = False
+    fila["segundos"] = round(time.time() - t0, 2)
+    _registrar(raiz, fila)
+    return bien
+
+
+def ejecutar(modo, hoy=None, ext=None, raiz=RAIZ, pausa_reintento=60):
+    """Devuelve el numero de peticiones fallidas DESPUES del reintento.
+
+    E3 · cierre del hallazgo H-02: una peticion que falla (tiempo agotado, respuesta vacia del servicio) ya no vuelve
+    fallida toda la corrida de inmediato. Su primer intento queda en la bitacora como "reintento" y, al final de la
+    corrida y despues de una pausa, se pide una sola vez mas; solo si vuelve a fallar se registra "error".
+    """
     hoy = hoy or date.today()
     ext = ext or ExtractorEtico()
     run_id = os.environ.get("GITHUB_RUN_ID", "local")
-    fallos = omitidas = 0
+    pendientes, omitidas = [], 0
     for p in peticiones(modo, hoy):
         if modo == "historico" and ya_capturado(raiz, p):
             omitidas += 1
             continue
-        t0 = time.time()
-        ahora = datetime.now(timezone.utc)
-        fila = dict(timestamp_utc=ahora.isoformat(timespec="seconds"), run_id=run_id, modo=modo,
-                    fuente=p["fuente"], municipio=p["municipio"])
-        try:
-            r = ext.get(p["url"])
-            guardar_bronce(raiz, p, r, r.json(), run_id, modo, ahora)
-            fila.update(resultado="ok", http_status=r.status_code, bytes=len(r.content),
-                        mensaje=getattr(r, "nota_robots", ""))
-        except Exception as e:  # se registra siempre: nada falla en silencio
-            fallos += 1
-            fila.update(resultado="error", http_status="", bytes=0, mensaje=str(e)[:200].replace("\n", " "))
-        fila["segundos"] = round(time.time() - t0, 2)
-        _registrar(raiz, fila)
+        if not _pedir(raiz, p, ext, run_id, modo, resultado_si_falla="reintento"):
+            pendientes.append(p)
+    if pendientes:
+        print(f"Peticiones a reintentar: {len(pendientes)} (pausa de {pausa_reintento} s)")
+        time.sleep(pausa_reintento)
+    fallos = sum(not _pedir(raiz, p, ext, run_id, modo) for p in pendientes)
     if omitidas:
         print(f"Tramos historicos ya presentes en Bronce (omitidos): {omitidas}")
     return fallos

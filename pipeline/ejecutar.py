@@ -2,12 +2,14 @@
 
 Uso:  python -m pipeline.ejecutar
 Escribe:
-  data/plata/clima_diario.csv.gz       (comprimido; pandas lo lee directo)
+  data/plata/clima_diario.parquet      (formato ganador del experimento de E2; si pyarrow no esta instalado,
+                                        data/plata/clima_diario.csv.gz como antes)
   data/cuarentena/cuarentena.csv       (registros rechazados con su motivo)
   data/oro/clima_municipio_mes.csv, data/oro/clima_zona_mes.csv, data/oro/diccionario_datos.md
   docs/E1/reporte_pipeline.md          (numeros de cada corrida, para la evidencia)
 """
 import sys
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -18,9 +20,40 @@ from pipeline import plata_a_oro as po
 from pipeline import puerta_calidad as pc
 
 RAIZ = Path(__file__).resolve().parent.parent
+PLATA_PARQUET = Path("data/plata/clima_diario.parquet")
+PLATA_CSV = Path("data/plata/clima_diario.csv.gz")
 
 
-def correr(raiz=RAIZ):
+def hay_parquet():
+    try:
+        import pyarrow  # noqa: F401
+        return True
+    except ImportError:
+        return False
+
+
+def guardar_plata(plata, raiz, formato=None):
+    """E3 · optimizacion: Plata en Parquet (combinacion ganadora del experimento de E2). Devuelve la ruta escrita.
+    Borra el archivo del otro formato para que nunca queden dos versiones distintas de Plata."""
+    formato = formato or ("parquet" if hay_parquet() else "csv")
+    destino, otro = (PLATA_PARQUET, PLATA_CSV) if formato == "parquet" else (PLATA_CSV, PLATA_PARQUET)
+    if formato == "parquet":
+        plata.to_parquet(raiz / destino, index=False)
+    else:
+        plata.to_csv(raiz / destino, index=False, date_format="%Y-%m-%d")
+    (raiz / otro).unlink(missing_ok=True)
+    return raiz / destino
+
+
+def leer_plata(raiz=RAIZ, columnas=None):
+    """Lee Plata en el formato que exista (Parquet primero)."""
+    raiz = Path(raiz)
+    if (raiz / PLATA_PARQUET).exists() and hay_parquet():
+        return pd.read_parquet(raiz / PLATA_PARQUET, columns=columnas)
+    return pd.read_csv(raiz / PLATA_CSV, usecols=columnas)
+
+
+def correr(raiz=RAIZ, formato_plata=None):
     raiz = Path(raiz)
     r = {"inicio": datetime.now(timezone.utc).isoformat(timespec="seconds")}
 
@@ -52,7 +85,9 @@ def correr(raiz=RAIZ):
 
     for carpeta in ["plata", "cuarentena", "oro"]:
         (raiz / "data" / carpeta).mkdir(parents=True, exist_ok=True)
-    plata.to_csv(raiz / "data/plata/clima_diario.csv.gz", index=False, date_format="%Y-%m-%d")
+    t0 = time.perf_counter()
+    r["archivo_plata"] = str(guardar_plata(plata, raiz, formato_plata).relative_to(raiz))
+    r["segundos_escritura_plata"] = round(time.perf_counter() - t0, 3)
     cuarentena.to_csv(raiz / "data/cuarentena/cuarentena.csv", index=False, date_format="%Y-%m-%d")
     oro_mun.to_csv(raiz / "data/oro/clima_municipio_mes.csv", index=False)
     oro_zona.to_csv(raiz / "data/oro/clima_zona_mes.csv", index=False)

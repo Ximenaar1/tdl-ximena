@@ -19,13 +19,14 @@ class RespuestaFalsa:
 
 
 class ExtractorFalso:
-    def __init__(self, falla_en=None):
-        self.llamadas, self.falla_en = [], falla_en
+    def __init__(self, falla_en=None, fallas_por_url=None):
+        self.llamadas, self.falla_en, self.fallas_por_url = [], falla_en, fallas_por_url
 
     def get(self, url):
         self.llamadas.append(url)
         if self.falla_en and self.falla_en in url:
-            raise RuntimeError("fallo simulado")
+            if self.fallas_por_url is None or self.llamadas.count(url) <= self.fallas_por_url:
+                raise RuntimeError("fallo simulado")
         return RespuestaFalsa({"daily": {"time": ["2024-01-01", "2024-02-01"]}})
 
 
@@ -55,11 +56,22 @@ def test_ejecutar_guarda_bronce_con_metadatos_y_bitacora(tmp_path):
 
 def test_un_fallo_se_registra_y_no_detiene_la_captura(tmp_path):
     ext = ExtractorFalso(falla_en="power.larc.nasa.gov")
-    fallos = captura.ejecutar("incremental", hoy=date(2026, 11, 9), ext=ext, raiz=tmp_path)
+    fallos = captura.ejecutar("incremental", hoy=date(2026, 11, 9), ext=ext, raiz=tmp_path, pausa_reintento=0)
     assert fallos == 10
     filas = list(csv.DictReader(open(tmp_path / "calidad" / "bitacora_captura.csv", encoding="utf-8")))
-    assert sum(f["resultado"] == "error" for f in filas) == 10
-    assert len(filas) == 30
+    assert sum(f["resultado"] == "reintento" for f in filas) == 10  # primer intento
+    assert sum(f["resultado"] == "error" for f in filas) == 10      # el reintento tambien fallo
+    assert len(filas) == 40
+
+
+def test_una_falla_pasajera_se_recupera_con_el_reintento(tmp_path):
+    """H-02: un tiempo agotado aislado ya no vuelve fallida la corrida."""
+    ext = ExtractorFalso(falla_en="power.larc.nasa.gov", fallas_por_url=1)
+    fallos = captura.ejecutar("incremental", hoy=date(2026, 11, 9), ext=ext, raiz=tmp_path, pausa_reintento=0)
+    assert fallos == 0
+    filas = list(csv.DictReader(open(tmp_path / "calidad" / "bitacora_captura.csv", encoding="utf-8")))
+    assert sum(f["resultado"] == "reintento" for f in filas) == 10
+    assert sum(f["resultado"] == "ok" for f in filas) == 30
 
 
 def test_verificar_bronce_detecta_menos_de_36_meses(tmp_path):

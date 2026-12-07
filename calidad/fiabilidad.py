@@ -4,6 +4,8 @@ Uso: python -m calidad.fiabilidad      (solo necesita pandas; escribe docs/E1/fi
 
 Definiciones (documentadas tambien en el reporte):
 - Corrida exitosa: todas sus peticiones terminaron con resultado "ok". Una sola peticion con error la vuelve fallida.
+  Desde E3 (hallazgo H-02) un primer intento fallido se registra como "reintento" y se vuelve a pedir al final de la
+  corrida; solo cuenta el resultado final, asi que las filas "reintento" no entran en el calculo.
 - Falla: paso de "funcionando" a "fallando" (una corrida fallida despues de una exitosa, o al inicio del periodo).
   Varias corridas fallidas seguidas son UNA sola falla (un mismo episodio).
 - Reparacion: la falla termina cuando termina la siguiente corrida exitosa.
@@ -29,6 +31,7 @@ def corridas(ruta=BITACORA):
     """Una fila por corrida: inicio, fin, peticiones, peticiones ok y si la corrida fue exitosa."""
     b = pd.read_csv(ruta)
     b["t"] = pd.to_datetime(b["timestamp_utc"], utc=True)
+    b = b[b["resultado"] != "reintento"]
     c = b.groupby("run_id").agg(inicio=("t", "min"), fin=("t", "max"), modo=("modo", "first"),
                                 peticiones=("resultado", "size"),
                                 ok=("resultado", lambda s: int((s == "ok").sum())))

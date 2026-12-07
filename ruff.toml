@@ -12,6 +12,7 @@ select = ["E", "F", "I", "W"]
 "laboratorio/pronostico.py" = ["E501"]
 "laboratorio/multivariado.py" = ["E501"]
 "laboratorio/experimento.py" = ["E501"]
+"calidad/iso.py" = ["E501"]
 # CSS e iconos SVG en linea
 "tablero/estilo.py" = ["E501"]
 "tablero/escenas.py" = ["E501"]

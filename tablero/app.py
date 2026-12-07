@@ -175,7 +175,8 @@ def pantalla_tablero():
                               "meses de más riesgo, las diferencias entre zonas y por qué confiar en los datos.",
                               chip="Cielo de Colima"))
     pico = pron.loc[pron["pronostico_mm"].idxmax()]
-    disponibilidad = float(ind["disponibilidad_desde_correccion"])
+    disponibilidad = float(ind["disponibilidad_14_dias"])  # la misma cifra que los reportes de calidad
+    disponibilidad_corr = float(ind["disponibilidad_desde_correccion"])
     kpis = [estilo.widget("calendario", "Mes más lluvioso", datos.mes_corto(pico["mes"]), "",
                           f"Unos {pico['pronostico_mm']:.0f} mm en Colima")]
     if hoy_colima:
@@ -341,8 +342,9 @@ def pantalla_tablero():
         st.html(estilo.titulo_seccion("escudo", "¿Por qué confiar en estos datos?", "La página no inventa nada: descarga "
                                       "el clima de fuentes públicas, lo revisa y aparta lo que no tiene sentido."))
         st.html(estilo.widgets([
-            estilo.widget("escudo", "Descargas exitosas", f"{disponibilidad:.0f}", "%",
-                          f"{disponibilidad:.2f} % desde la corrección. Se descarga solo cada 6 horas y reintenta si falla.",
+            estilo.widget("escudo", "Tiempo funcionando (14 días)", f"{disponibilidad:.0f}", "%",
+                          f"Meta: 95 %. Desde la corrección del 14-nov: {disponibilidad_corr:.0f} %. Se descarga cada "
+                          "6 horas y reintenta si falla.",
                           barra=disponibilidad / 100),
             estilo.widget("lupa", "Datos con errores", f"{ind['registros_cuarentena']}", "",
                           "Lo que no tiene sentido (una noche más caliente que el día) se aparta y no se usa."),

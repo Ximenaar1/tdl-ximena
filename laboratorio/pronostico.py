@@ -7,6 +7,10 @@ Decisiones (consultadas con la estudiante el 24-nov-2026):
 - Horizonte: 12 meses, para cubrir la siguiente temporada de lluvias (decidido el 24-nov-2026).
 - Criterio para elegir el modelo: menor MAE en prueba (error medio en mm, facil de explicar). Se reportan
   tambien RMSE y MAPE.
+- Revision del 6-dic-2026 (consultada con la estudiante): se agregan dos modelos de referencia (baselines) que
+  cualquier pronostico debe superar, el ingenuo estacional (el mismo mes del ano anterior) y la climatologia (el
+  promedio historico de ese mes), y la validacion de origen rodante: 13 cortes de 12 meses en lugar de uno solo.
+  Gana el menor MAE promedio de los 13 cortes; si gana un baseline, se usa el baseline.
 
 Uso: python -m laboratorio.pronostico   (requiere statsmodels; corre en GitHub Actions, flujo "analisis")
 Escribe docs/E1/pronostico.md, docs/E1/figuras/*.png y data/oro/pronostico_lluvia_colima.csv
@@ -26,6 +30,8 @@ FIGURAS = SALIDA / "figuras"
 MUNICIPIO = "colima"
 MESES_PRUEBA = 12
 HORIZONTE = 12
+CORTES = 13  # validacion de origen rodante: el ultimo corte es la prueba original de 12 meses
+Z95 = 1.959964
 ALFA = 0.05  # intervalo de prediccion del 95 %
 
 
@@ -56,6 +62,48 @@ def metricas(real, pred):
 def correlacion_cruzada(y, x, max_rezago=6):
     """corr(lluvia en t, x en t-k) para k = 0..max_rezago (x adelantada k meses)."""
     return pd.Series({k: y.corr(x.shift(k)) for k in range(max_rezago + 1)})
+
+
+# ---------- Modelos de referencia (baselines; solo numpy) ----------
+
+class Referencia:
+    """Resultado minimo de un baseline, con la misma interfaz que usa el resto del modulo (resid y aic)."""
+
+    def __init__(self, resid):
+        self.resid = resid
+        self.aic = float("nan")
+
+
+def ingenuo_estacional(y, h):
+    """Pronostico = el mismo mes del ano anterior. Intervalo 95 %: +-1.96 * desviacion de y_t - y_(t-12)
+    (Hyndman y Athanasopoulos, 2021, sec. 5.5), valido para h <= 12."""
+    y = pd.Series(y, dtype=float)
+    resid = (y - y.shift(12)).dropna()
+    sigma = float(np.sqrt(np.mean(resid**2)))
+    media = np.array([y.iloc[len(y) - 12 + (k % 12)] for k in range(h)])
+    marco = pd.DataFrame({"mean": media, "inferior": media - Z95 * sigma, "superior": media + Z95 * sigma})
+    return Referencia(resid), marco
+
+
+def climatologia(y, h):
+    """Pronostico = promedio historico de ese mes del ano. Intervalo 95 %: media +- t * s * raiz(1 + 1/n)."""
+    from scipy import stats
+
+    y = pd.Series(y, dtype=float).reset_index(drop=True)
+    n = len(y)
+    grupos = {m: y.iloc[m::12] for m in range(12)}
+    filas = []
+    for k in range(h):
+        g = grupos[(n + k) % 12]
+        t = stats.t.ppf(0.975, len(g) - 1) if len(g) > 1 else np.nan
+        ancho = t * g.std(ddof=1) * np.sqrt(1 + 1 / len(g))
+        filas.append({"mean": g.mean(), "inferior": g.mean() - ancho, "superior": g.mean() + ancho})
+    resid = y - y.groupby(y.index % 12).transform("mean")
+    return Referencia(resid), pd.DataFrame(filas)
+
+
+REFERENCIAS = {"Ingenuo estacional (mismo mes del ano anterior)": ingenuo_estacional,
+               "Climatologia (promedio historico del mes)": climatologia}
 
 
 # ---------- Modelos (requieren statsmodels) ----------
@@ -153,6 +201,11 @@ def nombre_modelo(modelo, orden):
 
 def ajustar_y_pronosticar(modelo, serie, h, escala, orden):
     """Ajusta en la escala indicada y devuelve (resultado, pronostico en mm recortado en 0)."""
+    if modelo in REFERENCIAS:  # los baselines trabajan directo en mm
+        res, pred = REFERENCIAS[modelo](serie, h)
+        if isinstance(serie, pd.Series):
+            pred.index = pd.date_range(serie.index[-1] + pd.offsets.MonthBegin(), periods=h, freq="MS")
+        return res, pred.clip(lower=0)
     ida, regreso = ESCALAS[escala]
     datos = ida(serie)
     if modelo == "SARIMA":
@@ -226,24 +279,37 @@ def main():
     fig.savefig(FIGURAS / "correlacion_cruzada.png", dpi=120)
     plt.close(fig)
 
-    # 3. Cuatro modelos x dos escalas (mm directos y logaritmica), evaluados en prueba en mm
+    # 3. Cuatro modelos x dos escalas (mm directos y logaritmica) + 2 baselines, evaluados en prueba en mm
     resultados, pronosticos, ordenes, origen, convergencia = {}, {}, {}, {}, {}
     r["sarima_top5"] = {}
+    candidatos_modelo = []
     for escala, (ida, _) in ESCALAS.items():
         candidatos = elegir_sarima(ida(entrenamiento), d)
         ordenes[escala] = candidatos[0][:2]
         r["sarima_top5"][escala] = [{"orden": str(o), "estacional": str(s), "AIC": round(float(a), 1)}
                                     for o, s, a in candidatos[:5]]
-        for modelo in [*MODELOS_ETS, "SARIMA"]:
-            res, pred = ajustar_y_pronosticar(modelo, entrenamiento, len(prueba), escala, ordenes[escala])
-            pred.index = prueba.index
-            nombre = f"{nombre_modelo(modelo, ordenes[escala])} [{escala}]"
-            pronosticos[nombre] = pred
-            origen[nombre] = (modelo, escala)
-            resultados[nombre] = {**metricas(prueba, pred["mean"]), "AIC": round(float(res.aic), 1)}
-            convergencia[nombre] = convergio(res)
+        candidatos_modelo += [(modelo, escala) for modelo in [*MODELOS_ETS, "SARIMA"]]
+    candidatos_modelo += [(modelo, "mm") for modelo in REFERENCIAS]
+    for modelo, escala in candidatos_modelo:
+        res, pred = ajustar_y_pronosticar(modelo, entrenamiento, len(prueba), escala, ordenes[escala])
+        pred.index = prueba.index
+        nombre = f"{nombre_modelo(modelo, ordenes[escala])} [{escala}]"
+        pronosticos[nombre] = pred
+        origen[nombre] = (modelo, escala)
+        resultados[nombre] = {**metricas(prueba, pred["mean"]), "AIC": round(float(res.aic), 1)}
+        convergencia[nombre] = None if modelo in REFERENCIAS else convergio(res)
     r["reproducibilidad"]["convergencia"] = convergencia
-    tabla = pd.DataFrame(resultados).T.sort_values("MAE")
+
+    # 3b. Validacion de origen rodante: 13 cortes; en cada uno se entrena con todo lo anterior y se pronostican
+    # los 12 meses siguientes. Los ordenes SARIMA se fijan con el entrenamiento original (limitacion declarada).
+    rodante = validacion_rodante(y, candidatos_modelo, ordenes)
+    for nombre, (modelo, escala) in origen.items():
+        maes = rodante[(modelo, escala)]
+        resultados[nombre]["MAE_rodante"] = float(np.mean(maes))
+        resultados[nombre]["MAE_rodante_de"] = float(np.std(maes, ddof=1))
+    r["cortes"] = {"n": CORTES, "primer_origen": str(y.index[len(y) - MESES_PRUEBA - CORTES + 1].date())[:7],
+                   "ultimo_origen": str(y.index[len(y) - MESES_PRUEBA].date())[:7]}
+    tabla = pd.DataFrame(resultados).T.sort_values("MAE_rodante")
     ganador = tabla.index[0]
     r["tabla"] = tabla.round(1).to_dict(orient="index")
     r["ganador"] = ganador
@@ -265,6 +331,7 @@ def main():
     # 4. Modelo ganador: se reajusta con toda la serie y se pronostican 12 meses con intervalo
     final, futuro = ajustar_y_pronosticar(modelo_ganador, y, HORIZONTE, escala_ganadora, ordenes[escala_ganadora])
     residuos = final.resid.iloc[13:] if modelo_ganador == "SARIMA" else final.resid
+    r["ganador_es_referencia"] = modelo_ganador in REFERENCIAS
     futuro.index = pd.date_range(y.index[-1] + pd.offsets.MonthBegin(), periods=HORIZONTE, freq="MS")
     futuro = futuro.round(1)
     futuro.index.name = "mes"
@@ -309,9 +376,27 @@ def main():
     print(json.dumps({"ganador": ganador, "tabla": r["tabla"]}, indent=2, ensure_ascii=False))
 
 
+def validacion_rodante(y, candidatos_modelo, ordenes, cortes=CORTES, h=MESES_PRUEBA):
+    """MAE de cada modelo en cada corte. Corte i: entrena con y[:origen_i] y compara con los h meses siguientes."""
+    salida = {c: [] for c in candidatos_modelo}
+    for origen in range(len(y) - h - cortes + 1, len(y) - h + 1):
+        tren, real = y.iloc[:origen], y.iloc[origen:origen + h]
+        for modelo, escala in candidatos_modelo:
+            _, pred = ajustar_y_pronosticar(modelo, tren, h, escala, ordenes[escala])
+            salida[(modelo, escala)].append(float(np.mean(np.abs(real.values - pred["mean"].values))))
+    return salida
+
+
 def escribir_reporte(r, tabla):
+    def num(x):
+        return "—" if pd.isna(x) else f"{x:.1f}"
+
     filas = "\n".join(
-        f"| {n} | {v['MAE']:.1f} | {v['RMSE']:.1f} | {v['MAPE']:.1f} % | {v['AIC']:.1f} |" for n, v in tabla.iterrows())
+        f"| {n} | {v['MAE_rodante']:.1f} ± {v['MAE_rodante_de']:.1f} | {v['MAE']:.1f} | {v['RMSE']:.1f} | "
+        f"{v['MAPE']:.1f} % | {num(v['AIC'])} |" for n, v in tabla.iterrows())
+    ref = tabla[tabla.index.str.startswith(("Ingenuo", "Climatologia"))]
+    mejor_ref = ref["MAE_rodante"].min()
+    mejores_que_ref = int((tabla["MAE_rodante"] < mejor_ref).sum())
     pron = "\n".join(
         f"| {m} | {v['mean']:.1f} | {v['inferior']:.1f} a {v['superior']:.1f} |" for m, v in r["pronostico"].items())
 
@@ -346,17 +431,29 @@ Correlacion cruzada de la lluvia del mes t con la variable k meses antes:
 
 ![correlacion cruzada](figuras/correlacion_cruzada.png)
 
-## 3. Cuatro modelos, dos escalas y seleccion por error en prueba
-Cada modelo se ajusto en dos escalas: **mm** (milimetros directos) y **log** (se modela log(1 + mm) y el pronostico se regresa a mm con exp(x) - 1). El error siempre se mide en mm sobre los 12 meses de prueba.
+## 3. Cuatro modelos, dos escalas, dos referencias y seleccion por validacion rodante
+Cada modelo se ajusto en dos escalas: **mm** (milimetros directos) y **log** (se modela log(1 + mm) y el pronostico se regresa a mm con exp(x) - 1). El error siempre se mide en mm.
 SARIMA: busqueda de ordenes por AIC en el entrenamiento, por escala; los 5 mejores: {r['sarima_top5']}.
 
-| Modelo [escala] | MAE (mm) | RMSE (mm) | MAPE* | AIC (entrenamiento) |
-|---|---|---|---|---|
+**Modelos de referencia (baselines).** Un pronostico solo aporta si le gana a lo mas simple: el **ingenuo estacional**
+(este mes llovera lo mismo que el mismo mes del ano anterior) y la **climatologia** (llovera el promedio historico de
+ese mes). Se agregaron en la revision del 6-dic-2026.
+
+**Validacion de origen rodante.** Un solo periodo de prueba de 12 meses es poca evidencia: un ano raro cambia el
+ganador. Por eso cada modelo se evaluo en {r['cortes']['n']} cortes: el primero entrena hasta antes de
+{r['cortes']['primer_origen']} y el ultimo hasta antes de {r['cortes']['ultimo_origen']} (la prueba original); en cada
+corte se pronostican los 12 meses siguientes. Limitacion: los ordenes SARIMA se eligieron con el entrenamiento
+original, que incluye datos de los primeros cortes.
+
+| Modelo [escala] | MAE rodante (mm, media ± desv.) | MAE ultimo corte (mm) | RMSE ultimo corte | MAPE* | AIC (entrenamiento) |
+|---|---|---|---|---|---|
 {filas}
 
 \\* MAPE calculado solo en los meses de prueba con lluvia real de 1 mm o mas (con 0 mm el porcentaje no existe).
 El AIC solo es comparable entre modelos de la misma familia y la misma escala; por eso la seleccion se hace con el error en prueba.
-Criterio de seleccion: **menor MAE**. Modelo ganador: **{r['ganador']}**.
+Criterio de seleccion: **menor MAE rodante**. Modelo ganador: **{r['ganador']}**.
+Modelos que superan al mejor baseline: **{mejores_que_ref}** de {len(tabla) - len(ref)}.
+{"El ganador es un modelo de referencia: ningun modelo estadistico supero al pronostico mas simple con estos datos, y por eso se usa el baseline." if r.get("ganador_es_referencia") else "El ganador supera a los dos modelos de referencia."}
 
 ![comparacion](figuras/comparacion_modelos.png)
 

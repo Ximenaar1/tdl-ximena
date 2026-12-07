@@ -77,9 +77,11 @@ def indicadores_calidad(raiz=RAIZ):
     raiz = Path(raiz)
     fiab = json.loads((raiz / "docs" / "E1" / "fiabilidad.json").read_text(encoding="utf-8"))
     cuarentena = pd.read_csv(raiz / "data" / "cuarentena" / "cuarentena.csv")
-    plata = pd.read_csv(raiz / "data" / "plata" / "clima_diario.csv.gz", usecols=["fecha"])
+    from pipeline.ejecutar import leer_plata
+    plata = leer_plata(raiz, columnas=["fecha"])
     return {
         "disponibilidad_desde_correccion": fiab["desde_correccion"]["disponibilidad"],
+        "disponibilidad_14_dias": fiab.get("ultimos_14_dias", fiab["desde_correccion"])["disponibilidad"],
         "ultima_corrida_utc": fiab["desde_correccion"]["hasta"],
         "registros_cuarentena": len(cuarentena),
         "registros_plata": len(plata),
