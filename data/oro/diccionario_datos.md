@@ -28,4 +28,4 @@ Mismas columnas, promediando los municipios de cada zona (la lluvia es el promed
 
 ## Linaje
 
-Cada registro diario de Plata (`data/plata/clima_diario.csv.gz`) conserva `archivo_bronce` y `captura_utc`, que apuntan al JSON original de Bronce y a la fecha de captura.
+Cada registro diario de Plata (`data/plata/clima_diario.parquet`; `clima_diario.csv.gz` si no hay pyarrow) conserva `archivo_bronce` y `captura_utc`, que apuntan al JSON original de Bronce y a la fecha de captura.
