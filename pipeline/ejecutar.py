@@ -49,7 +49,12 @@ def leer_plata(raiz=RAIZ, columnas=None):
     """Lee Plata en el formato que exista (Parquet primero)."""
     raiz = Path(raiz)
     if (raiz / PLATA_PARQUET).exists() and hay_parquet():
-        return pd.read_parquet(raiz / PLATA_PARQUET, columns=columnas)
+        plata = pd.read_parquet(raiz / PLATA_PARQUET, columns=columnas)
+        # Mismo contrato que el CSV: la fecha como texto AAAA-MM-DD (Parquet la guarda como fecha). Sin esto,
+        # calidad/iso.py fallaba al recortar la fecha (corrida ci #43, 8-dic-2026).
+        if "fecha" in plata.columns:
+            plata["fecha"] = pd.to_datetime(plata["fecha"]).dt.strftime("%Y-%m-%d")
+        return plata
     return pd.read_csv(raiz / PLATA_CSV, usecols=columnas)
 
 

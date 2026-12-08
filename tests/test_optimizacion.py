@@ -26,6 +26,8 @@ def test_parquet_borra_el_csv_viejo(tmp_path):
     assert ruta.name == "clima_diario.parquet"
     assert not (tmp_path / ejecutar.PLATA_CSV).exists()
     assert ejecutar.leer_plata(tmp_path)["lluvia_mm"].tolist() == [0.0, 3.5]
+    # la fecha se lee igual que desde el CSV (texto), para no romper a quien la recorta con [:7]
+    assert ejecutar.leer_plata(tmp_path)["fecha"].tolist() == ["2026-01-01", "2026-01-02"]
 
 
 def test_sin_pyarrow_usa_csv(tmp_path, monkeypatch):
