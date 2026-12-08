@@ -18,7 +18,7 @@ Construir un observatorio que respondiera una pregunta real de un negocio de Col
 
 ## 3. Qué decidimos y por qué (las decisiones que cambiaron el proyecto)
 - **Respetar `robots.txt` aunque costara datos:** dos veces (E0 y E2) el sistema se detuvo solo. En E0 se pidió autorización al docente; en E2 se prefirió un mapa vacío a saltarse la regla.
-- **Elegir modelos y combinaciones por medición, no por intuición:** el pronóstico se eligió por su error en datos de prueba y el formato de Plata por un experimento con réplicas.
+- **Elegir modelos y combinaciones por medición, no por intuición:** el formato de Plata salió de un experimento con réplicas (y se midió: el pipeline pasó de 2.41 s a 1.86 s, -23 %). El pronóstico se eligió en E1 por su error en 12 meses de prueba; en la revisión final (6-dic) se comparó además contra dos modelos de referencia en 13 cortes y **ganó el promedio histórico del mes** (MAE 35.0 mm), empatado con SARIMA (35.3 mm). Se adoptó el promedio, como dice la regla de selección.
 - **Rehacer el tablero desde la pregunta del cliente** ("¿va a llover en mi evento?") en lugar de mostrar gráficas técnicas: la primera versión era correcta pero difícil de entender.
 - **Reportar los números desfavorables** (disponibilidad de 83.3 %, nivel 1 de procesos) junto a los favorables.
 
@@ -32,7 +32,7 @@ Construir un observatorio que respondiera una pregunta real de un negocio de Col
 ## 5. Qué aprendimos (reflexión por materia)
 **Ingeniería de Datos.** Lo difícil no fue escribir el extractor sino hacerlo confiable y ético: que respete las reglas de cada sitio, que deje rastro de cada respuesta y que una falla de un servidor ajeno no tumbe todo. El linaje al 100 % fue lo que permitió auditar cualquier número del tablero hasta el JSON original.
 
-**Análisis Estadístico.** Cada técnica respondió una pregunta distinta del cliente: el pronóstico dice qué temporada viene, el experimento qué configuración es más rápida y el MANOVA si las zonas realmente son distintas. Aprendí que un intervalo amplio no es un fracaso del modelo sino información honesta, y que cuando los supuestos fallan se elige el estadístico robusto y se dice.
+**Análisis Estadístico.** Cada técnica respondió una pregunta distinta del cliente: el pronóstico dice qué temporada viene, el experimento qué configuración es más rápida y el MANOVA si las zonas realmente son distintas. La lección más fuerte llegó al final: con seis años de datos, ningún modelo de series de tiempo le ganó al promedio histórico de cada mes. Sin comparar contra un modelo de referencia lo habría presentado como un logro del SARIMA. También aprendí que cuando los supuestos fallan se elige el estadístico robusto (Pillai) y se dice.
 
 **Calidad en los Sistemas de Información.** Medir el producto resultó mucho más fácil que medir mi propio proceso. El observatorio tiene métricas sólidas (ISO 25010/25012, fiabilidad, seguridad), pero mi proceso es de nivel 1 porque no estimé ni registré a tiempo. La lección más útil: convertir cada defecto que escapa en una prueba automática, para que no regrese.
 

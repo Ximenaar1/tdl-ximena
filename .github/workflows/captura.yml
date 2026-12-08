@@ -2,7 +2,10 @@ name: captura
 
 on:
   schedule:
-    - cron: "17 */6 * * *"      # cada 6 horas (UTC)
+    # Se despierta cada hora, pero solo captura si hace falta (calidad/vigilancia.py, paso "Toca capturar"):
+    # cadencia normal de 6 horas y reintento a la hora siguiente si GitHub se salto un horario o la corrida fallo.
+    # Antes: "17 */6 * * *" (hasta el 6-dic-2026; hallazgo H-01).
+    - cron: "17 * * * *"
   workflow_dispatch:
     inputs:
       modo:
@@ -30,22 +33,33 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
-      - run: pip install -r requirements.txt
+      - name: Toca capturar (ultima corrida fallida o exitosa hace mas de 5.5 h; a mano siempre captura)
+        id: toca
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "capturar=true" >> "$GITHUB_OUTPUT"; echo "Corrida manual: se captura."
+          else
+            python -m calidad.vigilancia toca
+          fi
+      - if: steps.toca.outputs.capturar == 'true'
+        run: pip install -r requirements.txt
       - name: Evidencia de robots.txt
+        if: steps.toca.outputs.capturar == 'true'
         run: python -m extractores.verificar_robots
       - name: Capturar a la capa Bronce
+        if: steps.toca.outputs.capturar == 'true'
         run: python -m extractores.captura --modo "$MODO"
       - name: Verificar serie historica (36 meses)
-        if: env.MODO == 'historico'
+        if: env.MODO == 'historico' && steps.toca.outputs.capturar == 'true'
         run: python -m pipeline.verificar_bronce
       - name: Pipeline Bronce -> Plata -> Oro (puerta de calidad y cuarentena)
-        if: always()
+        if: always() && steps.toca.outputs.capturar == 'true'
         run: python -m pipeline.ejecutar
       - name: Fiabilidad y disponibilidad de la captura (MTBF, MTTR, A)
-        if: always()
+        if: always() && steps.toca.outputs.capturar == 'true'
         run: python -m calidad.fiabilidad
       - name: Guardar resultados en el repositorio
-        if: always()
+        if: always() && steps.toca.outputs.capturar == 'true'
         run: |
           git config user.name "tdl-captura-bot"
           git config user.email "tdl-captura-bot@users.noreply.github.com"

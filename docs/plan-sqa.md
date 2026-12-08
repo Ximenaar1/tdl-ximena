@@ -86,7 +86,7 @@ Además de las pruebas unitarias, la puerta de datos se ejecuta sobre los **dato
 ## 7. Herramientas
 | Herramienta | Uso |
 |---|---|
-| GitHub y GitHub Actions | Control de versiones; flujos `captura` (cada 6 h), `analisis`, `ci` y `seguridad` |
+| GitHub y GitHub Actions | Control de versiones; flujos `captura` (una captura cada 6 h, revisión cada hora desde el 7-dic), `vigilancia` (alerta por *issue* si los datos no se actualizan), `analisis`, `ci` y `seguridad` |
 | ruff | Linter |
 | pytest, pytest-cov | Pruebas automáticas y cobertura |
 | pandera | Validación de esquema de la capa Plata (puerta 1) |

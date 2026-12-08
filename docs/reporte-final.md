@@ -42,7 +42,7 @@ mobiliario y brincolines de Coquimatlán, entrevistado en E0.
 | `laboratorio/` | `pronostico.py` (E1), `experimento.py` (E2), `multivariado.py` (E3), `optimizacion.py` (E3) |
 | `calidad/` | Bitácoras (captura, geo, tiempo, defectos), `fiabilidad.py` (MTBF/MTTR) e `iso.py` (ISO 25010/25012) |
 | `tablero/` | Aplicación Streamlit "Cielo vivo" (`app.py`, `datos.py`, `estilo.py`, `escenas.py`) |
-| `tests/` | 68 pruebas con pytest (datos simulados, nunca peticiones reales) |
+| `tests/` | 75 pruebas con pytest (datos simulados, nunca peticiones reales) |
 | `docs/` | Entregas E0–E4, relatorías, plan SQA, ética de datos y este reporte |
 
 ## 2. Instalación y ejecución local
@@ -52,7 +52,7 @@ Requisitos: Python 3.11, Git y conexión a internet solo para capturar.
 git clone https://github.com/Ximenaar1/tdl-ximena.git
 cd tdl-ximena
 pip install -r requirements.txt               # versiones exactas en las librerías numéricas
-python -m pytest -q                           # 68 pruebas; deben pasar todas
+python -m pytest -q                           # 75 pruebas; deben pasar todas
 python -m pipeline.ejecutar                   # Bronce -> Plata -> Oro con la copia de Bronce del repositorio
 streamlit run tablero/app.py                  # tablero en http://localhost:8501
 ```
@@ -71,7 +71,8 @@ Para regenerar los análisis: `python -m laboratorio.pronostico`, `python -m lab
 ## 3. Operación automática (GitHub Actions)
 | Flujo | Cuándo corre | Qué hace | Qué guarda |
 |---|---|---|---|
-| `captura` | Cada 6 h (`17 */6 * * *`) y a mano | Captura incremental, pipeline completo, fiabilidad | `data/`, `calidad/`, `docs/E1/` |
+| `captura` | Se despierta cada hora (`17 * * * *`) y captura solo si la última corrida falló o si la última exitosa tiene más de 5.5 h; a mano siempre captura | Captura incremental, pipeline completo, fiabilidad | `data/`, `calidad/`, `docs/E1/` |
+| `vigilancia` | Cada 3 h y a mano | Revisa la frescura: abre un *issue* `alerta-datos` si no hay captura exitosa en 24 h o el último día confirmado tiene más de 10 días; lo cierra solo al normalizarse | Issues del repositorio |
 | `ci` | Cada *push* y *pull request* | ruff, pruebas con cobertura, esquema pandera, gitleaks | — (falla si algo no pasa) |
 | `analisis` | *Push* a `laboratorio/` o `data/oro` y a mano | Pronóstico y análisis multivariado | `docs/E1/`, `docs/E3/`, `data/oro/` |
 | `seguridad` | Lunes 15:41 UTC, *push* y a mano | gitleaks del historial, pip-audit, cobertura | `docs/E1/seguridad/` |
@@ -89,7 +90,7 @@ commit de los flujos actualiza los datos; el tablero los relee (caché de lectur
 ## 4. Cómo se sabe que funciona (las tres puertas de calidad)
 1. **Datos (Bronce → Plata):** 7 reglas (rangos físicos, fechas válidas, tmin ≤ tmax, unicidad, etc.) y un esquema
    pandera. Lo que falla va a `data/cuarentena/cuarentena.csv` con su motivo. Periodo actual: 0 rechazos.
-2. **Código (cada *push*):** ruff sin errores, 68 pruebas con cobertura medida (61 %; el umbral del Sello TDL es 60 %),
+2. **Código (cada *push*):** ruff sin errores, 75 pruebas con cobertura medida (61 %; el umbral del Sello TDL es 60 %),
    pipeline con esquema pandera sobre los datos reales y gitleaks (0 secretos).
 3. **Estadística (antes de publicar):** estacionariedad y residuos del pronóstico; normalidad y homogeneidad en el
    ANOVA; normalidad multivariada y M de Box en el MANOVA. Si un supuesto falla, se usa un método que no dependa de él
@@ -99,7 +100,7 @@ commit de los flujos actualiza los datos; el tablero los relee (caché de lectur
 | Etapa | Resultado principal | Detalle |
 |---|---|---|
 | E0 | Propuesta, entrevista con un proveedor real (pagaría mínimo $199 al mes), plan de recopilación ético | `docs/E0/propuesta.md` |
-| E1 | Pipeline automático con puerta de calidad; pronóstico SARIMA(0,0,0)x(0,1,1,12) de lluvia mensual del municipio de Colima elegido entre 8 candidatos (MAE 44.1 mm en 12 meses de prueba), reproducible | `docs/E1/pronostico.md`, `docs/E1/ENTREGA.md` |
+| E1 | Pipeline automático con puerta de calidad; pronóstico de lluvia mensual del municipio de Colima: en E1 se eligió SARIMA(0,0,0)x(0,1,1,12) entre 8 candidatos (MAE 44.1 mm en 12 meses de prueba). **Revisión del 6-dic:** con dos modelos de referencia y validación en 13 cortes, gana la climatología (promedio histórico del mes, MAE 35.0 mm) empatada con SARIMA (35.3 mm); ningún modelo supera al promedio | `docs/E1/pronostico.md`, `docs/E1/ENTREGA.md` |
 | E2 | Factorial 2³: Parquet + 1 hilo + `json` es lo más rápido (0.566 s); 4 hilos hacen el proceso más lento. ISO 25010: 8 de 9 características cumplen (falla fiabilidad). ISO 25012 sobre Oro: completitud 100 %, r = 0.907 contra NASA | `docs/E2/experimento.md`, `docs/E2/calidad-iso.md` |
 | E3 | PCA: "Sol y sequedad" (51.9 %) y "Calor y bochorno" (23.6 %); MANOVA: las zonas difieren (Pillai 1.077, p < 0.001). Plata en Parquet medido antes/después; dataset CC BY 4.0 con hoja de datos; auditoría sin críticos abiertos; Sello TDL 5 de 6 umbrales | `docs/E3/ENTREGA.md` |
 | E4 | Reporte de inteligencia (julio a septiembre igual de difíciles, octubre muy variable; la sierra, la zona con más días de lluvia), modelo de negocio y este reporte | `docs/E4/ENTREGA.md` |
@@ -108,7 +109,7 @@ commit de los flujos actualiza los datos; el tablero los relee (caché de lectur
 | Síntoma | Causa probable | Qué hacer |
 |---|---|---|
 | La captura falla con `ReadTimeout` o `Expecting value` | Servicio externo lento o respuesta vacía | El pase de reintento lo resuelve en la misma corrida; si persiste, revisar `calidad/bitacora_captura.csv` y correr `captura` a mano |
-| Pasan más de 6 h sin corrida | GitHub omite horarios del cron en su plan gratuito | Correr `captura` a mano desde la pestaña Actions (*Run workflow*) |
+| Aparece un *issue* "Alerta: los datos del observatorio no se están actualizando" | No hubo captura exitosa en 24 h o los datos se atrasaron | Revisar la última corrida de `captura` en Actions y correrla a mano (*Run workflow*); el *issue* se cierra solo |
 | El flujo falla al hacer *push* | Otro flujo guardó primero | Volver a correr; el `git pull --rebase` resuelve el choque |
 | Registros en cuarentena | Dato fuera de rango o duplicado | Leer el motivo en `data/cuarentena/cuarentena.csv`; no se corrige a mano |
 | El tablero se ve sin estilos | `<` dentro del bloque CSS (defecto 13) | La prueba `test_css_sin_signo_menor_que` lo detecta en CI |
@@ -119,9 +120,9 @@ commit de los flujos actualiza los datos; el tablero los relee (caché de lectur
 regeneran desde Bronce con `python -m pipeline.ejecutar`.
 
 ## 7. Limitaciones conocidas
-- **Disponibilidad de la captura:** 83.3 % en los últimos 14 días (meta 95 %); depende del calendario de GitHub.
+- **Disponibilidad de la captura:** 83.3 % en los últimos 14 días (meta 95 %); depende del calendario de GitHub. Desde el 7-dic el flujo revisa cada hora para recuperarse más rápido; el efecto se podrá medir 14 días después.
 - **Resolución:** un punto por municipio y datos de reanálisis, no de estaciones locales.
-- **Pronóstico mensual con intervalos amplios** (por ejemplo, 97 a 453 mm en septiembre de 2027): sirve para planear
+- **Pronóstico mensual con intervalos amplios** (por ejemplo, 7 a 642 mm en septiembre de 2027): sirve para planear
   la temporada, no para decidir un día.
 - **Fuente geoespacial sin datos** mientras no exista autorización para la API de Overpass.
 - **Proceso:** sin estimaciones ni revisión de pares (nivel 1 en MoProSoft y CMMI).

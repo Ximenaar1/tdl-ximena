@@ -1,0 +1,49 @@
+name: vigilancia
+
+# Observabilidad de datos (E3, tendencia; hallazgo H-01): revisa cada 3 horas que los datos sigan llegando.
+# Si la ultima captura exitosa tiene mas de 24 h o el ultimo dia confirmado tiene mas de 10 dias, abre un issue
+# con la etiqueta "alerta-datos"; cuando todo vuelve a la normalidad, lo cierra solo. No descarga nada de internet.
+on:
+  schedule:
+    - cron: "47 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write      # solo para abrir y cerrar el issue de alerta
+
+concurrency:
+  group: vigilancia
+  cancel-in-progress: false
+
+jobs:
+  vigilar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Frescura de la captura y de los datos
+        id: salud
+        run: python -m calidad.vigilancia salud
+      - name: Abrir alerta (si no hay una abierta)
+        if: steps.salud.outputs.alerta == 'true'
+        run: |
+          gh label create alerta-datos --color D93F0B --description "Datos sin actualizar (flujo vigilancia)" --force
+          abiertas=$(gh issue list --label alerta-datos --state open --json number --jq 'length')
+          if [ "$abiertas" = "0" ]; then
+            gh issue create --title "Alerta: los datos del observatorio no se estan actualizando" \
+              --label alerta-datos --body-file "$RUNNER_TEMP/alerta.md"
+          else
+            echo "Ya hay una alerta abierta; no se duplica."
+          fi
+      - name: Cerrar alertas cuando todo esta bien
+        if: steps.salud.outputs.alerta == 'false'
+        run: |
+          for n in $(gh issue list --label alerta-datos --state open --json number --jq '.[].number' 2>/dev/null || true); do
+            gh issue close "$n" --comment "Los datos volvieron a estar al dia. $(cat "$RUNNER_TEMP/alerta.md" | tail -n 3 | head -n 1)"
+          done

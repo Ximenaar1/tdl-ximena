@@ -110,6 +110,7 @@ def escribir_reporte(raiz, r, plata, nasa, oro_mun):
     texto = f"""# Reporte del pipeline Bronce -> Plata -> Oro
 
 Generado automaticamente el {r['inicio']} por `python -m pipeline.ejecutar`.
+Ultimo dia en Plata: {str(plata['fecha'].max())[:10]}
 
 ## Lectura y duplicados
 | Fuente | Registros leidos | Duplicados eliminados (se conserva la captura mas reciente) | Registros unicos |

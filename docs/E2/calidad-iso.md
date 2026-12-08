@@ -12,10 +12,10 @@ una métrica **medida** con los archivos del repositorio, su meta y si se cumple
 | Característica | Métrica medida | Meta | ¿Cumple? | Evidencia |
 |---|---|---|---|---|
 | Adecuación funcional | 19 de 20 requerimientos verificables se cumplen (95.0 %) | ≥ 90 % | Sí | `docs/E1/requerimientos.md` |
-| Eficiencia de desempeño | Pipeline completo Bronce → Oro: 1.72 s (media de 3), memoria pico 109.1 MB; lectura de Bronce con la mejor combinación del experimento: 0.562 s | < 60 s y < 1 GB | Sí | `calidad/iso.py · docs/E2/experimento.md` |
+| Eficiencia de desempeño | Pipeline completo Bronce → Oro: 1.47 s (media de 3), memoria pico 109.2 MB; lectura de Bronce con la mejor combinación del experimento: 0.562 s | < 60 s y < 1 GB | Sí | `calidad/iso.py · docs/E2/experimento.md` |
 | Compatibilidad | 4 formatos abiertos (CSV, JSON, Parquet, Markdown); corre igual en GitHub Actions, Streamlit Cloud y Windows; 5 flujos comparten el repositorio sin perder commits | 100 % formatos abiertos | Sí | `.github/workflows/` |
 | Capacidad de interacción | 3 clics hasta el resultado (municipio → fecha → resultado; contados a mano en la página, no medidos con usuarios); contraste del texto principal 16.97:1 y del texto secundario 6.74:1 | ≤ 3 clics, ≥ 4.5:1 (WCAG AA) | Sí | `tablero/DESIGN.md` |
-| Fiabilidad | Disponibilidad de los últimos 14 días: 83.29 % (22 de 25 corridas exitosas; MTBF 90.2 h, MTTR 18.09 h). GitHub solo ejecutó 25 de 56 horarios del cron (44.64 %) | ≥ 95 % | **No** | `calidad/bitacora_captura.csv · calidad/fiabilidad.py` |
+| Fiabilidad | Disponibilidad de los últimos 14 días: 83.29 % (22 de 25 corridas exitosas; MTBF 90.2 h, MTTR 18.09 h). Ventanas de 6 h con al menos una captura: 25 de 57 (43.9 %) | ≥ 95 % | **No** | `calidad/bitacora_captura.csv · calidad/fiabilidad.py` |
 | Seguridad | gitleaks: 0 secretos; pip-audit: 0 vulnerabilidades (corrida 46587791635, 2026-12-01T06:06:40Z) | 0 y 0 | Sí | `docs/E1/seguridad/README.md` |
 | Mantenibilidad | Cobertura de pruebas 61 % (51 pruebas en CI); errores de ruff: 0; funciones con complejidad > 10: 0 | ≥ 60 %, 0 errores | Sí | `docs/E1/seguridad/cobertura.txt` |
 | Protección (safety, nueva en la edición 2023) | El tablero nunca da una cifra sin su incertidumbre: rango del 95 % en el pronóstico mensual, aviso cuando la respuesta se basa en años anteriores y recomendación de revisar el pronóstico de 7 días antes del evento | Incertidumbre visible en el 100 % de las respuestas | Sí | `tablero/datos.py (consultar_evento)` |

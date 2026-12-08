@@ -25,7 +25,7 @@ Un experimento factorial 2³ sobre el propio procesador Bronce → Plata (3 rép
 ## Calidad en los Sistemas de Información
 | Criterio de la rúbrica | Evidencia | Nota del equipo |
 |---|---|---|
-| ISO/IEC 25010 con métrica medida por característica (30) | [calidad-iso.md §1](calidad-iso.md), [calidad/iso.py](../../calidad/iso.py) | Edición 2023 (9 características, incluida protección). No cumple: fiabilidad (83.3 % en 14 días; GitHub ejecutó 44.6 % de los horarios del cron) |
+| ISO/IEC 25010 con métrica medida por característica (30) | [calidad-iso.md §1](calidad-iso.md), [calidad/iso.py](../../calidad/iso.py) | Edición 2023 (9 características, incluida protección). No cumple: fiabilidad (83.3 % en 14 días; solo 43.9 % de las ventanas de 6 h tuvieron una captura) |
 | ISO/IEC 25012 sobre Oro (25) | [calidad-iso.md §2](calidad-iso.md) | Completitud 100 % (700/700 municipio-mes), exactitud contra NASA r = 0.907, consistencia 100 %, 0 duplicados, linaje 100 %, retraso de 7 días |
 | Antecedentes normativos (10) | [normativa.md](normativa.md) | ISO/IEC 9126 → 14598 → SQuaRE (25000, 25010:2011 y 2023, 25012, 25023/25024) e ISO 9001 |
 | Auditoría cruzada (25) | [auditoria.md](auditoria.md) | **Parcial:** autoauditoría con 11 hallazgos (0 críticos, 5 mayores, 6 menores). La auditoría con otro equipo no se realizó en la ventana del 19 al 23-nov `[COMPLETAR según la indicación de la Mtra. Isis]` |

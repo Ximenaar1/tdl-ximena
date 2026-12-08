@@ -57,11 +57,15 @@ Comala, Coquimatlán, Cuauhtémoc) y **costa 20.8** (Manzanillo, Tecomán, Armer
   nocturno en la costa, el problema es el bochorno, no el frío.
 - En el análisis de todas las variables juntas, las tres zonas son claramente distintas (MANOVA, p < 0.001).
 
-## Hallazgo 3. Un pronóstico mensual sirve para planear la temporada, no para decidir un día
-El pronóstico de lluvia para el municipio de Colima (el modelo con menor error entre 8 probados, error medio de 44 mm
-por mes) espera alrededor de **275 mm en septiembre de 2027**, pero con un rango probable de **97 a 453 mm**. En los
-meses secos el rango va de 0 a cerca de 190 mm. Es decir: el pronóstico dice con confianza **qué temporada viene**,
-pero no qué tan lluvioso será un mes concreto ni, mucho menos, un día.
+## Hallazgo 3. Para planear por mes, la mejor guía es el promedio histórico; nadie adivina si el año será más lluvioso
+Se probaron 10 formas de pronosticar la lluvia mensual del municipio de Colima, desde modelos estadísticos (SARIMA,
+Holt-Winters) hasta las más simples, y cada una se evaluó en 13 periodos de prueba de un año. **Ninguna superó al
+promedio histórico de cada mes** (error medio de 35 mm por mes); el mejor modelo estadístico, SARIMA, quedó
+prácticamente empatado (35.3 mm).
+
+- Para septiembre de 2027 el promedio histórico espera unos **324 mm**, con un rango probable de **7 a 642 mm**.
+- *En sencillo:* con seis años de datos se sabe muy bien **qué temporada viene**, pero no si el próximo año será más o
+  menos lluvioso que lo normal, y mucho menos si lloverá un día concreto.
 
 ## Qué tan seguros estamos (incertidumbre)
 - **Seis años de datos** muestran el patrón de temporada con claridad, pero no bastan para hablar de tendencias de

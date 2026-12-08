@@ -35,7 +35,7 @@ CMMI (versiones 2.0 y 3.0, CMMI Institute/ISACA) mide la madurez de una organiza
 | Gestión de la configuración (CM) | **Alto** | Git con etiquetas por entrega, ramas para el rediseño, versiones exactas de librerías | — |
 | Desarrollo y gestión de requerimientos (RDM) | Medio | 11 RF y 9 RNF con su prueba | Sin trazabilidad formal de cambios a los requerimientos |
 | Aseguramiento de la calidad del proceso (PQA) | Medio | Plan SQA, auditoría de E2 y su cierre | La aseguró la misma persona que desarrolló (sin independencia) |
-| Verificación y validación (VV, nivel 3) | Medio | 68 pruebas, CI, entrevista con un proveedor real | Validación con el cliente solo en E0 |
+| Verificación y validación (VV, nivel 3) | Medio | 75 pruebas, CI, entrevista con un proveedor real | Validación con el cliente solo en E0 |
 | Medición y desempeño (MPM) | Medio | Fiabilidad, ISO 25010/25012 y optimización medidas con código | Las metas de calidad se miden; las del proceso (tiempo, productividad) no |
 | Planeación (PLAN) y Estimación (EST) | **Bajo** | Calendario de la rúbrica | Nunca se estimó el tamaño ni las horas de una etapa |
 | Monitoreo y control (MC) | Bajo | Relatorías al final de cada etapa | El seguimiento fue posterior, no durante la etapa |

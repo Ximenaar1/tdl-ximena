@@ -21,12 +21,13 @@ la evaluadora decida con la información completa.
 | Reproducibilidad (un tercero clona y obtiene lo mismo) | Sí | Pronóstico con resultados idénticos en dos corridas (`analisis` #3 y #4); experimento repetido el 6-dic con la misma combinación óptima; versiones exactas de las librerías numéricas; instrucciones en `README.md` | [pronostico.md](../E1/pronostico.md) §6, [experimento.md](../E2/experimento.md), `requirements.txt` | Sí |
 
 ## Sobre el umbral que no se cumple
-- **Causa:** GitHub Actions ejecutó solo 25 de los 56 horarios programados en esos 14 días (44.6 %) y, en tres
+- **Causa:** en esos 14 días solo 25 de 57 ventanas de 6 h tuvieron una captura (43.9 %), porque GitHub Actions se saltó horarios del cron; además, en tres
   corridas, una sola petición fallida del servicio externo volvió fallida toda la corrida; como la siguiente corrida
   llegaba horas después, el tiempo de reparación promedio fue de 18.1 h.
-- **Acción ya aplicada:** pase de reintento dentro de la misma corrida (hallazgo H-02,
-  [cierre-auditoria.md](cierre-auditoria.md)), con pruebas automáticas. Ataca el MTTR, que es lo que más baja la
-  disponibilidad.
+- **Acciones ya aplicadas:** (1) pase de reintento dentro de la misma corrida (H-02); (2) desde el 7-dic el flujo de
+  captura se despierta cada hora y reintenta a la hora siguiente si GitHub se saltó un horario o la corrida falló,
+  en lugar de esperar seis horas; (3) alerta automática por *issue* si pasan 24 h sin captura (H-01,
+  [cierre-auditoria.md](cierre-auditoria.md)). Las tres atacan el MTTR (18.1 h), que es lo que más baja la disponibilidad.
 - **Cómo se verificará:** volver a correr `python -m calidad.iso` después de 14 días de corridas con el reintento.
 - **Lo que el proyecto no controla:** cuántos horarios del cron ejecuta GitHub en su plan gratuito.
 

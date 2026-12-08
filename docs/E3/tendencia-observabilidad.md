@@ -11,7 +11,7 @@ Moses, Gavish y Vorwerck (2022) organizan la observabilidad de datos en cinco pi
 
 | Pilar | Pregunta que responde | Qué tiene este proyecto | Qué le falta |
 |---|---|---|---|
-| **Frescura** | ¿Los datos están al día? | Actualidad medida con ISO 25012 (último día y retraso); el tablero muestra la fecha y hora de la última captura del pronóstico | Una alerta automática si pasan más de 24 h sin captura |
+| **Frescura** | ¿Los datos están al día? | Actualidad medida con ISO 25012 (último día y retraso); el tablero muestra la fecha y hora de la última captura del pronóstico | Implementada el 7-dic: alerta por *issue* si pasan más de 24 h sin captura (flujo `vigilancia`) |
 | **Distribución** | ¿Los valores son razonables? | Puerta de calidad con rangos físicos y atípicos por z-score robusto | Comparar la distribución de cada captura contra la histórica |
 | **Volumen** | ¿Llegó la cantidad esperada? | Bitácora de captura con peticiones, bytes y resultado por corrida | Alerta si una corrida trae menos filas de lo normal |
 | **Esquema** | ¿Cambió la estructura? | Esquema pandera en cada corrida; lo que no cumple va a cuarentena | — |
@@ -24,9 +24,11 @@ nota, el tablero sigue mostrando una respuesta segura con datos viejos. La obser
 En este proyecto ya ocurrió: la disponibilidad de 14 días bajó a 83.3 % (hallazgo H-01) y se detectó porque la
 bitácora existía, pero se detectó al auditar, no en el momento.
 
-## Cómo se adoptaría aquí (siguiente paso)
-1. Un paso al final de `captura.yml` que falle y avise (por *issue* automático) si la frescura supera 24 h o si el
-   volumen de la corrida es menor al esperado.
+## Cómo se adoptó aquí y qué sigue
+1. **Ya aplicado (7-dic):** el flujo `vigilancia` revisa cada 3 horas la frescura de la captura y de los datos y abre
+   un *issue* automático si pasan 24 h sin captura exitosa o si el último día confirmado tiene más de 10 días; lo
+   cierra solo cuando todo se normaliza (`calidad/vigilancia.py`, con pruebas). Falta agregar el volumen esperado
+   por corrida.
 2. Publicar en el tablero un indicador de salud de los datos (verde, amarillo o rojo) con la fecha de la última
    captura exitosa.
 3. Herramientas existentes para un proyecto más grande: Great Expectations o Soda (pruebas de datos), OpenLineage
@@ -34,7 +36,8 @@ bitácora existía, pero se detectó al auditar, no en el momento.
 
 ## Conclusión
 El observatorio ya cubre los cinco pilares de forma básica porque las puertas de calidad y la bitácora se diseñaron
-desde E0; lo que le falta para ser "observable" es pasar de medir después a **avisar en el momento**.
+desde E0; el 7-dic dio el primer paso para pasar de medir después a **avisar en el momento** (alerta de frescura); falta extender
+el aviso al volumen y a la distribución de cada captura.
 
 ## Referencias
 - Moses, B., Gavish, L. y Vorwerck, M. (2022). *Data Quality Fundamentals: A Practitioner's Guide to Building

@@ -24,7 +24,7 @@ SALIDA = RAIZ / "docs" / "E1"
 META = 95.0  # objetivo 1 de E0: disponibilidad >= 95 %
 CORRECCION = pd.Timestamp("2026-11-14T05:00:00Z")  # primera corrida con los defectos 1 y 2 ya corregidos
 ENTREGA_E1 = pd.Timestamp("2026-11-13T23:59:00Z")  # 13-nov 17:59 hora de Colima
-HORAS_ENTRE_CORRIDAS = 6  # cron "17 */6 * * *"
+HORAS_ENTRE_CORRIDAS = 6  # cadencia objetivo: una captura cada 6 h (desde el 7-dic el cron despierta cada hora)
 
 
 def corridas(ruta=BITACORA):
@@ -81,6 +81,18 @@ def corridas_esperadas(desde, hasta):
     return int(((horarios >= desde) & (horarios <= hasta)).sum())
 
 
+def ventanas_cubiertas(inc, desde, hasta):
+    """Ventanas de 6 h (0-6, 6-12, 12-18 y 18-24 h UTC) con al menos una corrida incremental, sobre las esperadas.
+    Reemplaza a "corridas ejecutadas / horarios del cron" desde que el cron despierta cada hora (7-dic-2026): con
+    reintentos puede haber mas de una corrida por ventana y el cociente anterior pasaria de 100 %."""
+    dentro = inc[(inc["inicio"] >= desde) & (inc["inicio"] <= hasta)]
+    cubiertas = dentro["inicio"].dt.floor(f"{HORAS_ENTRE_CORRIDAS}h").nunique()
+    esperadas = len(pd.date_range(desde.floor(f"{HORAS_ENTRE_CORRIDAS}h"), hasta.floor(f"{HORAS_ENTRE_CORRIDAS}h"),
+                                  freq=f"{HORAS_ENTRE_CORRIDAS}h"))
+    return {"ventanas_esperadas": esperadas, "ventanas_con_corrida": int(cubiertas),
+            "porcentaje": round(100 * cubiertas / esperadas, 1) if esperadas else None}
+
+
 def main():
     c = corridas()
     fin = c["fin"].iloc[-1]
@@ -99,6 +111,7 @@ def main():
                  "desde_correccion": {"horarios_del_cron": esperadas_corr,
                                       "incrementales_exitosas": int(inc_corr["exitosa"].sum()),
                                       "porcentaje": round(100 * inc_corr["exitosa"].sum() / esperadas_corr, 1)}}
+    r["ventanas_6h_ultimos_14_dias"] = ventanas_cubiertas(inc, fin - pd.Timedelta(days=14), fin)
     r["corridas"] = [{"run_id": int(f.run_id), "inicio": str(f.inicio), "modo": f.modo,
                       "peticiones": int(f.peticiones), "ok": int(f.ok), "exitosa": bool(f.exitosa)}
                      for f in c.itertuples()]

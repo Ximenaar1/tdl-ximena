@@ -25,7 +25,7 @@ Medir con un experimento qué combinación hace más rápido el procesador Bronc
 - **La primera corrida del experimento fue cancelada** (30-nov): compartía el grupo de concurrencia con la captura y otro flujo en espera la sacó de la fila. Se corrió a mano y después cada flujo recibió su propio grupo (H-05).
 - **OpenStreetMap bloqueado por `robots.txt`** (30-nov): sin datos en el mapa; solicitud de autorización redactada `[CONFIRMAR envío y respuesta]` (H-03).
 - **El tablero publicado se vio sin diseño del 2 al 6-dic:** el filtro de seguridad de `st.html` eliminaba todo el bloque de estilos porque contenía el signo `<`. Se corrigió y se agregó una prueba que lo detecta (H-04).
-- **La disponibilidad de los últimos 14 días bajó a 83.3 %:** GitHub ejecutó solo 25 de 56 horarios del cron y tres corridas tuvieron una petición fallida del servicio externo (H-01 y H-02).
+- **La disponibilidad de los últimos 14 días bajó a 83.3 %:** solo 25 de 57 ventanas de 6 h tuvieron una captura, porque GitHub se saltó horarios del cron, y tres corridas tuvieron una petición fallida del servicio externo (H-01 y H-02).
 - La entrega salió tarde: E2 vencía el 23-nov.
 
 ## 5. Qué aprendimos

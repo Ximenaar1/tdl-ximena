@@ -21,7 +21,7 @@ python -m calidad.iso                           # metricas ISO/IEC 25010 y 25012
 python -m pytest -q
 ```
 
-La captura programada corre en GitHub Actions (`.github/workflows/captura.yml`, cada 6 horas).
+La captura programada corre en GitHub Actions (`.github/workflows/captura.yml`): una captura cada 6 horas, con revisión cada hora para reintentar si GitHub se salta un horario o una corrida falla. El flujo `vigilancia.yml` abre un *issue* si los datos dejan de actualizarse.
 Entregas en `docs/E0/` a `docs/E4/` (cada una con su `ENTREGA.md`) y relatorías en `docs/relatoria-E*.md`.
 Registros de calidad en `calidad/`.
 

@@ -199,7 +199,7 @@ def iso25010(raiz=RAIZ):
     ult14 = fiabilidad.metricas(c[c["inicio"] >= fin - pd.Timedelta(days=14)])
     desde = fiabilidad.metricas(c[c["inicio"] >= fiabilidad.CORRECCION])
     inc14 = c[(c["modo"] == "incremental") & (c["inicio"] >= fin - pd.Timedelta(days=14))]
-    esperadas14 = fiabilidad.corridas_esperadas(fin - pd.Timedelta(days=14), fin)
+    ventanas14 = fiabilidad.ventanas_cubiertas(inc14, fin - pd.Timedelta(days=14), fin)
     req_txt = (raiz / "requirements.txt").read_text(encoding="utf-8").splitlines()
     deps = [x for x in req_txt if x.strip() and not x.startswith("#")]
     exactas = [x for x in deps if "==" in x]
@@ -221,13 +221,12 @@ def iso25010(raiz=RAIZ):
                                      "contraste_texto_tarjeta": contraste("#0B1D33", "#FFFFFF"),
                                      "contraste_texto_suave": contraste("#4A5D75", "#FFFFFF"),
                                      "meta": "<= 3 clics y contraste >= 4.5:1 (nivel AA)"},
-        "fiabilidad": {"metrica": "disponibilidad A = MTBF / (MTBF + MTTR) y corridas ejecutadas contra el cron",
+        "fiabilidad": {"metrica": "disponibilidad A = MTBF / (MTBF + MTTR) y ventanas de 6 h con al menos una captura",
                        "ultimos_14_dias": {k: ult14[k] for k in ("desde", "hasta", "corridas", "corridas_exitosas",
                                                                  "disponibilidad", "MTBF_h", "MTTR_h", "fallas")},
                        "desde_correccion": {k: desde[k] for k in ("corridas", "disponibilidad", "MTBF_h", "MTTR_h",
                                                                    "fallas")},
-                       "cron_ultimos_14_dias": {"horarios": esperadas14, "incrementales_ejecutadas": len(inc14),
-                                                "porcentaje_ejecutadas": _pct(len(inc14), esperadas14)},
+                       "ventanas_6h_ultimos_14_dias": ventanas14,
                        "meta": 95.0},
         "seguridad": {"metrica": "secretos expuestos y vulnerabilidades conocidas", **seg, "meta": "0 y 0"},
         "mantenibilidad": {"metrica": "cobertura de pruebas, errores del linter y funciones complejas",
@@ -275,9 +274,10 @@ def escribir(r25010, r25012, hoy):
          r25010["capacidad_de_interaccion"]["cumple"], "tablero/DESIGN.md"),
         ("Fiabilidad", f"Disponibilidad de los últimos 14 días: {f['ultimos_14_dias']['disponibilidad']} % "
          f"({f['ultimos_14_dias']['corridas_exitosas']} de {f['ultimos_14_dias']['corridas']} corridas exitosas; "
-         f"MTBF {f['ultimos_14_dias']['MTBF_h']} h, MTTR {f['ultimos_14_dias']['MTTR_h']} h). GitHub solo ejecutó "
-         f"{f['cron_ultimos_14_dias']['incrementales_ejecutadas']} de {f['cron_ultimos_14_dias']['horarios']} horarios "
-         f"del cron ({f['cron_ultimos_14_dias']['porcentaje_ejecutadas']} %)", "≥ 95 %", f["cumple"],
+         f"MTBF {f['ultimos_14_dias']['MTBF_h']} h, MTTR {f['ultimos_14_dias']['MTTR_h']} h). Ventanas de 6 h con al menos una captura: "
+         f"{f['ventanas_6h_ultimos_14_dias']['ventanas_con_corrida']} de "
+         f"{f['ventanas_6h_ultimos_14_dias']['ventanas_esperadas']} "
+         f"({f['ventanas_6h_ultimos_14_dias']['porcentaje']} %)", "≥ 95 %", f["cumple"],
          "calidad/bitacora_captura.csv · calidad/fiabilidad.py"),
         ("Seguridad", f"gitleaks: {'0 secretos' if r25010['seguridad']['gitleaks'] else 'revisar'}; pip-audit: "
          f"{'0 vulnerabilidades' if r25010['seguridad']['pip_audit'] else 'revisar'} (corrida "

@@ -12,8 +12,8 @@
     "eficiencia_de_desempeno": {
       "metrica": "tiempo y memoria del pipeline completo (Bronce -> Oro) en esta maquina",
       "repeticiones": 3,
-      "tiempo_medio_s": 1.72,
-      "memoria_pico_mb": 109.1,
+      "tiempo_medio_s": 1.47,
+      "memoria_pico_mb": 109.2,
       "lectura_bronce_mejor_s": 0.562,
       "meta": "pipeline completo en menos de 60 s y menos de 1 GB",
       "cumple": true
@@ -44,7 +44,7 @@
       "cumple": true
     },
     "fiabilidad": {
-      "metrica": "disponibilidad A = MTBF / (MTBF + MTTR) y corridas ejecutadas contra el cron",
+      "metrica": "disponibilidad A = MTBF / (MTBF + MTTR) y ventanas de 6 h con al menos una captura",
       "ultimos_14_dias": {
         "desde": "2026-11-23 07:32:28+00:00",
         "hasta": "2026-12-06 20:28:25+00:00",
@@ -62,10 +62,10 @@
         "MTTR_h": 13.62,
         "fallas": 4
       },
-      "cron_ultimos_14_dias": {
-        "horarios": 56,
-        "incrementales_ejecutadas": 25,
-        "porcentaje_ejecutadas": 44.64
+      "ventanas_6h_ultimos_14_dias": {
+        "ventanas_esperadas": 57,
+        "ventanas_con_corrida": 25,
+        "porcentaje": 43.9
       },
       "meta": 95.0,
       "cumple": false
