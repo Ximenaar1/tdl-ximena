@@ -42,7 +42,7 @@ mobiliario y brincolines de Coquimatlán, entrevistado en E0.
 | `laboratorio/` | `pronostico.py` (E1), `experimento.py` (E2), `multivariado.py` (E3), `optimizacion.py` (E3) |
 | `calidad/` | Bitácoras (captura, geo, tiempo, defectos), `fiabilidad.py` (MTBF/MTTR) e `iso.py` (ISO 25010/25012) |
 | `tablero/` | Aplicación Streamlit "Cielo vivo" (`app.py`, `datos.py`, `estilo.py`, `escenas.py`) |
-| `tests/` | 75 pruebas con pytest (datos simulados, nunca peticiones reales) |
+| `tests/` | 80 pruebas con pytest (datos simulados, nunca peticiones reales) |
 | `docs/` | Entregas E0–E4, relatorías, plan SQA, ética de datos y este reporte |
 
 ## 2. Instalación y ejecución local
@@ -52,7 +52,7 @@ Requisitos: Python 3.11, Git y conexión a internet solo para capturar.
 git clone https://github.com/Ximenaar1/tdl-ximena.git
 cd tdl-ximena
 pip install -r requirements.txt               # versiones exactas en las librerías numéricas
-python -m pytest -q                           # 75 pruebas; deben pasar todas
+python -m pytest -q                           # 80 pruebas; deben pasar todas
 python -m pipeline.ejecutar                   # Bronce -> Plata -> Oro con la copia de Bronce del repositorio
 streamlit run tablero/app.py                  # tablero en http://localhost:8501
 ```
@@ -90,7 +90,7 @@ commit de los flujos actualiza los datos; el tablero los relee (caché de lectur
 ## 4. Cómo se sabe que funciona (las tres puertas de calidad)
 1. **Datos (Bronce → Plata):** 7 reglas (rangos físicos, fechas válidas, tmin ≤ tmax, unicidad, etc.) y un esquema
    pandera. Lo que falla va a `data/cuarentena/cuarentena.csv` con su motivo. Periodo actual: 0 rechazos.
-2. **Código (cada *push*):** ruff sin errores, 75 pruebas con cobertura medida (61 %; el umbral del Sello TDL es 60 %),
+2. **Código (cada *push*):** ruff sin errores, 80 pruebas con cobertura medida (67 %; el umbral del Sello TDL es 60 %),
    pipeline con esquema pandera sobre los datos reales y gitleaks (0 secretos).
 3. **Estadística (antes de publicar):** estacionariedad y residuos del pronóstico; normalidad y homogeneidad en el
    ANOVA; normalidad multivariada y M de Box en el MANOVA. Si un supuesto falla, se usa un método que no dependa de él

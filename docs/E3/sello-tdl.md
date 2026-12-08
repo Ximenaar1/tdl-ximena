@@ -15,7 +15,7 @@ la evaluadora decida con la información completa.
 |---|---|---|---|---|
 | Disponibilidad de la captura en los últimos 14 días | ≥ 95 % | **83.3 %** (22 de 25 corridas exitosas; MTBF 90.2 h, MTTR 18.1 h, 3 fallas) | [calidad-iso.md](../E2/calidad-iso.md) (Fiabilidad), `calidad/bitacora_captura.csv`, `calidad/fiabilidad.py` | **No** |
 | Completitud de Oro (ISO/IEC 25012) | ≥ 95 % | **100 %** (700 de 700 municipio-mes, ene-2021 a oct-2026) | [calidad-iso.md §2](../E2/calidad-iso.md) | Sí |
-| Cobertura de pruebas | ≥ 60 % | **61 %** (corrida del flujo `seguridad`, 1-dic) | `docs/E1/seguridad/cobertura.txt` | Sí |
+| Cobertura de pruebas | ≥ 60 % | **67 %** con 80 pruebas (corrida del flujo `seguridad`, 8-dic) | `docs/E1/seguridad/cobertura.txt` | Sí |
 | Secretos expuestos | 0 | **0** en todo el historial (gitleaks) | `docs/E1/seguridad/README.md`, flujo `seguridad.yml` | Sí |
 | Hallazgos críticos abiertos | 0 | **0** | [cierre-auditoria.md](cierre-auditoria.md) | Sí |
 | Reproducibilidad (un tercero clona y obtiene lo mismo) | Sí | Pronóstico con resultados idénticos en dos corridas (`analisis` #3 y #4); experimento repetido el 6-dic con la misma combinación óptima; versiones exactas de las librerías numéricas; instrucciones en `README.md` | [pronostico.md](../E1/pronostico.md) §6, [experimento.md](../E2/experimento.md), `requirements.txt` | Sí |
