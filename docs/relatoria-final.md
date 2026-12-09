@@ -37,7 +37,7 @@ Construir un observatorio que respondiera una pregunta real de un negocio de Col
 **Calidad en los Sistemas de Información.** Medir el producto resultó mucho más fácil que medir mi propio proceso. El observatorio tiene métricas sólidas (ISO 25010/25012, fiabilidad, seguridad), pero mi proceso es de nivel 1 porque no estimé ni registré a tiempo. La lección más útil: convertir cada defecto que escapa en una prueba automática, para que no regrese.
 
 ## 6. Evidencias
-Repositorio: https://github.com/Ximenaar1/tdl-ximena (etiquetas `e0` a `e4`) · Tablero: https://clima-eventos-colima.streamlit.app/ · Reporte técnico: `docs/reporte-final.pdf` · Reporte de inteligencia: `docs/E4/reporte-inteligencia.pdf` · Relatorías: `docs/relatoria-E1.md` a `docs/relatoria-E3.md`.
+Repositorio: https://github.com/Ximenaar1/tdl-ximena (etiquetas `e0` a `e4`) · Tablero: https://clima-eventos-colima.streamlit.app/ · Video: https://www.youtube.com/watch?v=aoUU5Qtlp-Y · Reporte técnico: `docs/reporte-final.pdf` · Reporte de inteligencia: `docs/E4/reporte-inteligencia.pdf` · Relatorías: `docs/relatoria-E1.md` a `docs/relatoria-E3.md`.
 
 ## Uso de IA generativa
 Claude (Anthropic) se usó en todas las etapas para escribir código, redactar borradores, explicar resultados y revisar consistencia. Las decisiones de alcance, método, diseño y datos las tomé yo a partir de las opciones que me presentó, y todos los números salen de ejecutar el código del repositorio. La entrevista, las decisiones con los docentes y la operación del repositorio (commits, flujos y despliegue) las hice yo.

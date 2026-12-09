@@ -15,4 +15,4 @@ pestañas que se indican para no perder tiempo. Duración objetivo: 1:50 a 2:00.
 **Consejos:** hablar despacio; si un paso de la página tarda, cortar en la edición. No mostrar correos, contraseñas
 ni el panel de administración de Streamlit.
 
-`[COMPLETAR: enlace al video cuando esté subido (YouTube no listado o Google Drive con acceso por enlace)]`
+**Video:** https://www.youtube.com/watch?v=aoUU5Qtlp-Y

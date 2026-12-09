@@ -13,7 +13,7 @@ De noviembre a mayo casi no llueve en Colima; de junio a octubre llueve la mayor
 | Reporte de inteligencia de 2 páginas (20) | [reporte-inteligencia.pdf](reporte-inteligencia.pdf) · [fuente .md](reporte-inteligencia.md) · [figura](figuras/dias_lluvia_zona.png) | 3 hallazgos con evidencia, incertidumbre y 4 recomendaciones |
 | Reporte técnico final y relatoría (20) | [docs/reporte-final.pdf](../reporte-final.pdf) · [fuente .md](../reporte-final.md) · [relatoria-final.md](../relatoria-final.md) | Arquitectura, instalación, operación, solución de problemas y limitaciones; historia E0–E4 con reflexión por materia |
 | Modelo de negocio (10) | [modelo-negocio.md](modelo-negocio.md) | Quién paga, cuánto, por qué y costo de operar; los supuestos están marcados |
-| Video de 2 minutos | [guion-video.md](guion-video.md) | `[COMPLETAR: enlace al video]` |
+| Video de 2 minutos | [Ver el video en YouTube](https://www.youtube.com/watch?v=aoUU5Qtlp-Y) · [guion-video.md](guion-video.md) | Grabación de pantalla con voz: página, flujos automáticos, calidad y hallazgos |
 | Pitch, demo en vivo y preguntas cruzadas (50) | — | No se realizaron (Demo Day cancelado) |
 | Bono Sello TDL (+5) | [docs/E3/sello-tdl.md](../E3/sello-tdl.md) | 5 de 6 umbrales; no cumple la disponibilidad (83.3 %) |
 | Bono cliente real (+5) | — | No se obtuvo carta ni video del proveedor entrevistado |
