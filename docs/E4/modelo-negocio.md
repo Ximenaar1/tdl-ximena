@@ -40,7 +40,7 @@ Se empieza en el precio que el cliente dijo, no más alto, porque es el único d
 | Dominio | No existe | Supuesto: costo anual bajo |
 | Tiempo de operación (revisar corridas, responder clientes) | Tiempo de la autora | Supuesto: pocas horas a la semana |
 
-**Punto de equilibrio:** `[COMPLETAR cuando se coticen la licencia comercial de Open-Meteo, el hosting y la mensajería]`.
+**Punto de equilibrio:** pendiente de cotizar la licencia comercial de Open-Meteo, el hosting y la mensajería; no se calculó para no usar costos inventados.
 La fórmula es: clientes necesarios = costo mensual total ÷ $199.
 
 ## 5. Riesgos

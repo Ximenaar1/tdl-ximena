@@ -8,11 +8,12 @@ Resumir el clima de los 10 municipios en un mapa de pocas dimensiones y probar s
 ## 2. Qué hicimos (cronología; responsable en todo: Ximena)
 | Fecha | Actividad | Evidencia | Horas |
 |---|---|---|---|
-| 30-nov | PCA, MANOVA por zona, normalidad multivariada y mapa en el tablero | commit `a5d488d` · `docs/E3/multivariado.md` | `[COMPLETAR]` |
-| 30-nov y 2-dic | Rediseño del tablero ("Cielo vivo"): pantallas por evento, clima animado y fotos de Colima | commits `483fc06` a `b6fd406`, `9ad5842`, `61e3fc1` | `[COMPLETAR]` |
-| 6-dic | Corrección del bloque de estilos del tablero (defecto 13) | commit `4493e76` | `[COMPLETAR]` |
-| 6-dic | Plata en Parquet con medición antes/después, pase de reintento de la captura, licencia y hoja de datos | `laboratorio/optimizacion.py`, `extractores/captura.py`, `docs/E3/datasheet.md` | `[COMPLETAR]` |
-| 6-dic | Cierre de auditoría, MoProSoft y CMMI, retrospectiva PSP, tendencia y Sello TDL | `docs/E3/*.md` | `[COMPLETAR]` |
+| 30-nov | PCA, MANOVA por zona, normalidad multivariada y mapa en el tablero | commit `a5d488d` · `docs/E3/multivariado.md` | 1.0 (estimado) |
+| 30-nov y 2-dic | Rediseño del tablero ("Cielo vivo"): pantallas por evento, clima animado y fotos de Colima | commits `483fc06` a `b6fd406`, `9ad5842`, `61e3fc1` | 5.0 (estimado) |
+| 6-dic | Corrección del bloque de estilos del tablero (defecto 13) | commit `4493e76` | 1.0 (estimado) |
+| 6-dic | Plata en Parquet con medición antes/después, pase de reintento de la captura, licencia y hoja de datos | `laboratorio/optimizacion.py`, `extractores/captura.py`, `docs/E3/datasheet.md` | 1.0 (estimado) |
+| 6-dic | Cierre de auditoría, MoProSoft y CMMI, retrospectiva PSP, tendencia y Sello TDL | `docs/E3/*.md` | 1.0 (estimado) |
+| | **Total de la etapa** | Horas estimadas después a partir de los commits; no se registraron en el momento | **9.0** |
 
 ## 3. Qué decidimos y por qué
 - **Siete variables para el PCA,** las que el organizador entiende (lluvia, días con lluvia, temperaturas, viento, radiación y evapotranspiración), estandarizadas porque están en unidades distintas. Se quedaron 2 componentes por el criterio de Kaiser.

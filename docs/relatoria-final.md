@@ -14,7 +14,7 @@ Construir un observatorio que respondiera una pregunta real de un negocio de Col
 | **E3** · mapa multivariado y sello (30 nov–6 dic) | PCA y MANOVA por zona; rediseño completo del tablero; Plata en Parquet; dataset con licencia; cierre de auditoría y procesos | 2 componentes explican 75.5 %; zonas distintas (Pillai 1.077); Sello: 5 de 6 umbrales | `docs/E3/ENTREGA.md`, defectos 10–14 |
 | **E4** · reporte final (6 dic) | Reporte de inteligencia para el cliente, reporte técnico, modelo de negocio y guion del video. El Demo Day no se realizó | Julio a septiembre igual de difíciles y octubre muy variable; la sierra, la zona con más días de lluvia | `docs/E4/ENTREGA.md` |
 
-**Horas registradas:** 9.4 h netas del 11 al 24-nov. Las sesiones posteriores `[COMPLETAR: horas reales del 30-nov, 2-dic y 6-dic]`.
+**Horas de trabajo:** 9.4 h netas registradas en el momento (11 al 24-nov) y unas **15 h estimadas** después, a partir de los commits (30-nov a 8-dic: E2 4 h, E3 9 h, E4 y cierre 2 h). Total aproximado: **24 h**. Las horas posteriores al 24-nov no se registraron en el momento; esa falta se analiza en la retrospectiva PSP.
 
 ## 3. Qué decidimos y por qué (las decisiones que cambiaron el proyecto)
 - **Respetar `robots.txt` aunque costara datos:** dos veces (E0 y E2) el sistema se detuvo solo. En E0 se pidió autorización al docente; en E2 se prefirió un mapa vacío a saltarse la regla.

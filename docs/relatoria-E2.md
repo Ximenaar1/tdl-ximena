@@ -8,10 +8,11 @@ Medir con un experimento qué combinación hace más rápido el procesador Bronc
 ## 2. Qué hicimos (cronología; responsable en todo: Ximena)
 | Fecha | Actividad | Evidencia | Horas |
 |---|---|---|---|
-| 30-nov, tarde | Experimento factorial 2³, ANOVA de dos vías y matrices 2⁴ / 2⁴⁻¹; primera corrida cancelada por GitHub y repetida a mano | commits `12ba4b2`, `f17f67f` · corrida `experimento #2` | `[COMPLETAR]` |
-| 30-nov, tarde | Fuente especializada de OpenStreetMap (captura, pipeline, mapa y pruebas); primera corrida bloqueada por `robots.txt` | commits `464088f`, `40e8e15` · `calidad/bitacora_geo.csv` | `[COMPLETAR]` |
-| 30-nov y 6-dic | Ética de datos y grupos de concurrencia propios para los flujos | commit `4493e76` | `[COMPLETAR]` |
-| 6-dic | Evaluación ISO/IEC 25010 y 25012 medida, cuadro normativo, autoauditoría, ficha y relatoría | este commit | `[COMPLETAR]` |
+| 30-nov, tarde | Experimento factorial 2³, ANOVA de dos vías y matrices 2⁴ / 2⁴⁻¹; primera corrida cancelada por GitHub y repetida a mano | commits `12ba4b2`, `f17f67f` · corrida `experimento #2` | 1.0 (estimado) |
+| 30-nov, tarde | Fuente especializada de OpenStreetMap (captura, pipeline, mapa y pruebas); primera corrida bloqueada por `robots.txt` | commits `464088f`, `40e8e15` · `calidad/bitacora_geo.csv` | 1.0 (estimado) |
+| 30-nov y 6-dic | Ética de datos y grupos de concurrencia propios para los flujos | commit `4493e76` | 0.5 (estimado) |
+| 6-dic | Evaluación ISO/IEC 25010 y 25012 medida, cuadro normativo, autoauditoría, ficha y relatoría | este commit | 1.5 (estimado) |
+| | **Total de la etapa** | Horas estimadas después a partir de los commits; no se registraron en el momento | **4.0** |
 
 ## 3. Qué decidimos y por qué
 - **Ruta ingeniería para el experimento,** sobre la copia local de Bronce: el experimento es reproducible y nunca carga de peticiones a un sitio ajeno. Descartado: la ruta negocio, porque no había un cliente disponible para varias corridas.
@@ -23,7 +24,7 @@ Medir con un experimento qué combinación hace más rápido el procesador Bronc
 
 ## 4. Qué salió mal y cómo lo corregimos
 - **La primera corrida del experimento fue cancelada** (30-nov): compartía el grupo de concurrencia con la captura y otro flujo en espera la sacó de la fila. Se corrió a mano y después cada flujo recibió su propio grupo (H-05).
-- **OpenStreetMap bloqueado por `robots.txt`** (30-nov): sin datos en el mapa; solicitud de autorización redactada `[CONFIRMAR envío y respuesta]` (H-03).
+- **OpenStreetMap bloqueado por `robots.txt`** (30-nov): sin datos en el mapa; a la fecha de entrega no hay autorización escrita para la API de Overpass (H-03).
 - **El tablero publicado se vio sin diseño del 2 al 6-dic:** el filtro de seguridad de `st.html` eliminaba todo el bloque de estilos porque contenía el signo `<`. Se corrigió y se agregó una prueba que lo detecta (H-04).
 - **La disponibilidad de los últimos 14 días bajó a 83.3 %:** solo 25 de 57 ventanas de 6 h tuvieron una captura, porque GitHub se saltó horarios del cron, y tres corridas tuvieron una petición fallida del servicio externo (H-01 y H-02).
 - La entrega salió tarde: E2 vencía el 23-nov.

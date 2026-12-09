@@ -8,8 +8,7 @@ a cualquier persona que quiera reutilizar los datos sin haber participado en el 
 - **Nombre:** Clima mensual por municipio de Colima (capa Oro del Observatorio de clima para eventos al aire libre).
 - **Autora:** Jaidy Ximena Álvarez Rocha, Instituto Tecnológico de Colima (TecNM), proyecto integrador Trusted Data Lab.
 - **Dónde está publicado:** carpeta [`data/oro/`](../../data/oro/) del repositorio público
-  <https://github.com/Ximenaar1/tdl-ximena>; la versión fija de esta entrega es la etiqueta `e3`
-  `[OPCIONAL: DOI de Zenodo si se publica ahí]`.
+  <https://github.com/Ximenaar1/tdl-ximena>; la versión fija de esta entrega es la etiqueta `e3-final`.
 - **Licencia:** [CC BY 4.0](../../data/LICENSE.md) para los datos de clima; los lugares de OpenStreetMap, si llegan a
   capturarse, quedan bajo ODbL 1.0 (ver la sección 7).
 - **Cómo citarlo:** Álvarez Rocha, J. X. (2026). *Clima mensual por municipio de Colima, 2021–2026* [conjunto de datos].

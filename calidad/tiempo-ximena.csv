@@ -7,3 +7,9 @@ fecha,inicio,fin,interrupcion_min,fase,actividad
 2026-11-13,23:04,23:25,0,construccion,Correo institucional en el User-Agent y limpieza del contacto (defecto 2); captura historica idempotente (commits cc00782 y 5d9a143)
 2026-11-24,15:26,20:50,37,construccion,"E0: entrevista final y ficha de entrega; E1: pipeline Bronce-Plata-Oro, puerta de calidad y pronostico. Interrupcion estimada por la estudiante"
 2026-11-24,21:12,23:10,37,construccion,"E1: reproducibilidad del pronostico (defecto 8), fiabilidad, seguridad, requerimientos, plan SQA, correccion AC-05 (defecto 9), tablero, notebook, relatoria y ficha de entrega. Interrupcion estimada por la estudiante"
+2026-11-30,12:15,17:15,0,construccion,"ESTIMADO (registro posterior con base en los commits, no en el momento): E3 PCA y MANOVA; rediseno del tablero; E2 experimento factorial y fuente OpenStreetMap"
+2026-12-02,14:45,17:45,0,construccion,"ESTIMADO (registro posterior con base en los commits): rediseno Cielo vivo y publicacion en Streamlit Cloud"
+2026-12-06,00:45,02:15,0,construccion,"ESTIMADO (registro posterior con base en los commits): correccion de estilos del tablero (defecto 13), etica de datos y grupos de concurrencia"
+2026-12-06,17:30,21:00,0,construccion,"ESTIMADO (registro posterior con base en los commits): E2 calidad ISO y auditoria, E3 optimizacion, datasheet y calidad, E4 reportes; revision completa de cifras"
+2026-12-07,15:00,15:30,0,construccion,"ESTIMADO (registro posterior): revision del estado de la entrega en GitHub"
+2026-12-08,15:30,17:00,0,construccion,"ESTIMADO (registro posterior con base en los commits): subida final, arreglo de ci (fecha de Plata en Parquet), cobertura y etiquetas de entrega"

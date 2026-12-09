@@ -36,4 +36,4 @@ Solicito la evaluación del Sello TDL para este observatorio con la medición an
 como están escritos, la disponibilidad impide otorgarlo en esta fecha; pido que se considere la evidencia de las otras
 cinco condiciones y la corrección aplicada a la sexta.
 
-`[COMPLETAR: firma o nombre y fecha de envío]`
+**Jaidy Ximena Álvarez Rocha** · 8 de diciembre de 2026

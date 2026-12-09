@@ -24,7 +24,7 @@ El clima de los 10 municipios se resume en dos componentes con nombre de negocio
 ## Calidad en los Sistemas de Información
 | Criterio de la rúbrica | Evidencia | Nota del equipo |
 |---|---|---|
-| Cierre de auditoría, sin críticos abiertos (30) | [cierre-auditoria.md](cierre-auditoria.md) | 0 críticos; 5 cerrados, 2 en verificación (H-01 y H-02), 4 abiertos o aceptados con su causa |
+| Cierre de auditoría, sin críticos abiertos (30) | [cierre-auditoria.md](cierre-auditoria.md) | 0 críticos; 5 cerrados, 2 en verificación (H-01 y H-02), 1 mayor abierto por falta de autorización externa (H-03) y 3 menores aceptados o que no aplican |
 | MoProSoft y CMMI con nivel, brechas y tabla comparativa (25) | [moprosoft-cmmi.md](moprosoft-cmmi.md) | Nivel 1 en ambos; brechas: estimación, seguimiento y revisión independiente |
 | Retrospectiva PSP con datos reales (25) | [retrospectiva-psp.md](retrospectiva-psp.md), [tiempo-ximena.csv](../../calidad/tiempo-ximena.csv), [defectos-ximena.csv](../../calidad/defectos-ximena.csv) | 14 defectos; 9 de 13 propios eliminados antes de publicar. Sin estimaciones registradas: la exactitud no se puede medir |
 | Tendencia (10) | [tendencia-observabilidad.md](tendencia-observabilidad.md) | Observabilidad de datos: los cinco pilares aplicados al observatorio |
@@ -34,4 +34,4 @@ El clima de los 10 municipios se resume en dos componentes con nombre de negocio
 [docs/relatoria-E3.md](../relatoria-E3.md)
 
 ## Issues de la entrega anterior
-`[COMPLETAR: revisar la pestaña Issues del repositorio y anotar si hay issues de los docentes sobre E2]`
+No hubo issues de los docentes sobre E2 (pestaña Issues del repositorio sin issues abiertos ni cerrados al 8-dic-2026).

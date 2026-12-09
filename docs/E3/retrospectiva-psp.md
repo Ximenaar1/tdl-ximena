@@ -9,8 +9,8 @@ están al 6 de diciembre de 2026; lo que no se registró se dice explícitamente
 ## 1. Qué tan completos están los datos
 | Registro | Periodo con datos | Qué falta |
 |---|---|---|
-| Tiempo | 11 al 24-nov: 8 sesiones, **562 minutos netos (9.4 h)** | Las sesiones del 30-nov, 2-dic y 6-dic (E2, E3 y rediseño del tablero) `[COMPLETAR: fecha, inicio, fin e interrupciones de cada sesión]` |
-| Defectos | 14 defectos, del 11-nov al 6-dic | Minutos de corrección de los defectos 3 y 10 a 14 `[COMPLETAR]` |
+| Tiempo | 11 al 24-nov: 8 sesiones, **562 minutos netos (9.4 h)**, registradas en el momento | Del 30-nov al 8-dic no se registró en el momento; se agregaron 6 sesiones **estimadas después** a partir de los commits (**15 h**, marcadas "ESTIMADO" en la bitácora). Total aproximado: 24.4 h |
+| Defectos | 14 defectos, del 11-nov al 6-dic | Los minutos de corrección de los defectos 3 y 10 a 14 no se registraron y no se estimaron |
 
 Los defectos 10 a 14 se agregaron en E3 a partir de commits y hallazgos documentados (ver
 [cierre-auditoria.md](cierre-auditoria.md)); por eso sus minutos están vacíos y no se inventaron. Esta falta de

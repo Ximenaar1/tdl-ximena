@@ -16,10 +16,10 @@ De noviembre a mayo casi no llueve en Colima; de junio a octubre llueve la mayor
 | Video de 2 minutos | [guion-video.md](guion-video.md) | `[COMPLETAR: enlace al video]` |
 | Pitch, demo en vivo y preguntas cruzadas (50) | — | No se realizaron (Demo Day cancelado) |
 | Bono Sello TDL (+5) | [docs/E3/sello-tdl.md](../E3/sello-tdl.md) | 5 de 6 umbrales; no cumple la disponibilidad (83.3 %) |
-| Bono cliente real (+5) | — | `[COMPLETAR si el proveedor entrevistado envía carta o video]` |
+| Bono cliente real (+5) | — | No se obtuvo carta ni video del proveedor entrevistado |
 
 ## Relatoría
 [docs/relatoria-final.md](../relatoria-final.md)
 
 ## Issues de la entrega anterior
-`[COMPLETAR: revisar la pestaña Issues del repositorio y anotar si hay issues de los docentes sobre E3]`
+No hubo issues de los docentes sobre E3 (pestaña Issues del repositorio sin issues abiertos ni cerrados al 8-dic-2026).
