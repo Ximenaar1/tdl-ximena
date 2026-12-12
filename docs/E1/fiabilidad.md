@@ -14,9 +14,9 @@ Horas en UTC. Meta (objetivo 1 de E0): disponibilidad >= 95 %.
 ## Resultados
 | Periodo | Ventana (UTC) | Corridas exitosas | Peticiones ok | Fallas | MTBF | MTTR | Disponibilidad (cumple meta) |
 |---|---|---|---|---|---|---|---|
-| Periodo completo | 2026-11-11 22:34 a 2026-12-12 01:38 | 50/60 (83.3 %) | 1440/1771 (81.3 %) | 4 | 153.5 h | 27.28 h | 84.91 % (no) |
-| Desde la correccion (14-nov) | 2026-11-14 05:13 a 2026-12-12 01:38 | 50/54 (92.6 %) | 1440/1451 (99.2 %) | 4 | 153.5 h | 13.62 h | 91.85 % (no) |
-| Ultimos 14 dias | 2026-11-28 07:45 a 2026-12-12 01:38 | 20/22 (90.9 %) | 651/660 (98.6 %) | 2 | 144.4 h | 20.55 h | 87.54 % (no) |
+| Periodo completo | 2026-11-11 22:34 a 2026-12-12 17:00 | 51/61 (83.6 %) | 1470/1801 (81.6 %) | 4 | 157.3 h | 27.28 h | 85.22 % (no) |
+| Desde la correccion (14-nov) | 2026-11-14 05:13 a 2026-12-12 17:00 | 51/55 (92.7 %) | 1470/1481 (99.3 %) | 4 | 157.3 h | 13.62 h | 92.03 % (no) |
+| Ultimos 14 dias | 2026-11-28 19:58 a 2026-12-12 17:00 | 21/22 (95.5 %) | 652/660 (98.8 %) | 1 | 304.2 h | 28.88 h | 91.33 % (no) |
 | Antes de la entrega E1 (hasta 13-nov 17:59) | 2026-11-11 22:34 a 2026-11-13 19:39 | 0/6 (0.0 %) | 0/320 (0.0 %) | 1 | 0.0 h | 45.08 h | 0.0 % (no) |
 
 Episodios de falla en el periodo completo:
@@ -26,10 +26,10 @@ Episodios de falla en el periodo completo:
 - 2026-12-02 02:18 -> 2026-12-03 07:11: 28.88 h
 
 Programacion: el cron pide una corrida cada 6 h
-(119 horarios desde la primera corrida incremental), pero GitHub ejecuto
-56 corridas incrementales: GitHub Actions no garantiza las ejecuciones
+(121 horarios desde la primera corrida incremental), pero GitHub ejecuto
+57 corridas incrementales: GitHub Actions no garantiza las ejecuciones
 programadas y omite o retrasa algunas cuando tiene alta demanda.
-Desde la correccion: 49 corridas incrementales exitosas de
-112 horarios del cron
-(43.8 %).
+Desde la correccion: 50 corridas incrementales exitosas de
+114 horarios del cron
+(43.9 %).
 Todas las corridas que GitHub si ejecuto desde entonces terminaron bien; las faltantes nunca se iniciaron.
