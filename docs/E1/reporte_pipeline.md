@@ -1,37 +1,37 @@
 # Reporte del pipeline Bronce -> Plata -> Oro
 
-Generado automaticamente el 2026-12-18T15:51:49+00:00 por `python -m pipeline.ejecutar`.
-Ultimo dia en Plata: 2026-12-11
+Generado automaticamente el 2026-12-19T00:41:09+00:00 por `python -m pipeline.ejecutar`.
+Ultimo dia en Plata: 2026-12-12
 
 ## Lectura y duplicados
 | Fuente | Registros leidos | Duplicados eliminados (se conserva la captura mas reciente) | Registros unicos |
 |---|---|---|---|
-| Open-Meteo (principal) | 27138 | 5428 | 21710 |
-| NASA POWER (comparacion) | 27870 | 6100 | 21770 |
+| Open-Meteo (principal) | 27278 | 5558 | 21720 |
+| NASA POWER (comparacion) | 27970 | 6190 | 21780 |
 
 ## Valores faltantes
 Open-Meteo: 0 faltantes en las variables principales.
-NASA POWER marca con -999 los dias que aun no procesa. En los archivos crudos hay 1530 dias con -999 en lluvia; al conservar solo la captura mas reciente de cada dia quedan 20 (las capturas posteriores ya traen el dato). Faltantes finales por variable: {'nasa_tmax_c': 20, 'nasa_tmin_c': 20, 'nasa_lluvia_mm': 20, 'nasa_viento_max_kmh': 20, 'nasa_radiacion_mj_m2': 50}.
-De los dias de NASA de los ultimos 30 dias falta el 5.6 %; de los anteriores, el 0.0 %.
+NASA POWER marca con -999 los dias que aun no procesa. En los archivos crudos hay 1560 dias con -999 en lluvia; al conservar solo la captura mas reciente de cada dia quedan 30 (las capturas posteriores ya traen el dato). Faltantes finales por variable: {'nasa_tmax_c': 30, 'nasa_tmin_c': 30, 'nasa_lluvia_mm': 30, 'nasa_viento_max_kmh': 30, 'nasa_radiacion_mj_m2': 60}.
+De los dias de NASA de los ultimos 30 dias falta el 8.3 %; de los anteriores, el 0.0 %.
 El faltante depende de la fecha (NASA publica con retraso), por lo que se clasifica como **MAR** (falta por una variable observada, la antiguedad).
 Tratamiento: **no se rellena**; la serie principal (Open-Meteo) esta completa y NASA solo se usa para comparar.
 
 ## Integracion
-Union por municipio y fecha (Open-Meteo manda). Registros integrados: 21710. Dias sin dato de NASA: 0.
+Union por municipio y fecha (Open-Meteo manda). Registros integrados: 21720. Dias sin dato de NASA: 0.
 Conflictos resueltos: nombres de variables distintos, fechas `AAAAMMDD` vs `AAAA-MM-DD`, viento de NASA en m/s convertido a km/h (x 3.6) y duplicados por capturas repetidas.
 
 ## Puerta de calidad
-Aprobados: 21710 · En cuarentena: 0 · Motivos: ninguno
+Aprobados: 21720 · En cuarentena: 0 · Motivos: ninguno
 Esquema pandera de Plata: aprobado (100 %).
 
 ## Atipicos (marcados, no eliminados)
-Z-score robusto por municipio y mes del ano, umbral 3.5: {'atipico_tmax_c': 211, 'atipico_tmin_c': 77, 'atipico_viento_max_kmh': 279, 'atipico_lluvia_mm': 49}
+Z-score robusto por municipio y mes del ano, umbral 3.5: {'atipico_tmax_c': 211, 'atipico_tmin_c': 76, 'atipico_viento_max_kmh': 279, 'atipico_lluvia_mm': 49}
 
 ## Discretizacion de la lluvia diaria
-{'sin lluvia': 15074, 'ligera': 4639, 'moderada': 1645, 'fuerte': 268, 'muy fuerte': 84}
+{'sin lluvia': 15084, 'ligera': 4639, 'moderada': 1645, 'fuerte': 268, 'muy fuerte': 84}
 
 ## Reduccion
-De 21710 registros diarios a 720 registros mensuales: reduccion del 96.7 %.
+De 21720 registros diarios a 720 registros mensuales: reduccion del 96.7 %.
 Se pierde la variacion dentro del mes (dias exactos e intensidad diaria); se conservan dias de lluvia y lluvia maxima diaria.
 
 ## Normalizacion (meses completos, municipio-mes)
@@ -43,4 +43,4 @@ Se pierde la variacion dentro del mes (dias exactos e intensidad diaria); se con
 Interpretacion: con min-max, un solo mes extremo fija el maximo y la mayoria de los meses quedan apretados cerca de 0 (mediana de la lluvia 0.036); el z-score conserva la forma y deja ver que hay meses a mas de 4 desviaciones. Para comparar variables en PCA (E3) se usara z-score.
 
 ## Salidas
-Plata: 21710 registros · Oro municipio-mes: 720 · Oro zona-mes: 216
+Plata: 21720 registros · Oro municipio-mes: 720 · Oro zona-mes: 216
