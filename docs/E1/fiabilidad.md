@@ -14,9 +14,9 @@ Horas en UTC. Meta (objetivo 1 de E0): disponibilidad >= 95 %.
 ## Resultados
 | Periodo | Ventana (UTC) | Corridas exitosas | Peticiones ok | Fallas | MTBF | MTTR | Disponibilidad (cumple meta) |
 |---|---|---|---|---|---|---|---|
-| Periodo completo | 2026-11-11 22:34 a 2026-12-22 11:46 | 74/84 (88.1 %) | 2160/2491 (86.7 %) | 4 | 216.0 h | 27.28 h | 88.79 % (no) |
-| Desde la correccion (14-nov) | 2026-11-14 05:13 a 2026-12-22 11:46 | 74/78 (94.9 %) | 2160/2171 (99.5 %) | 4 | 216.0 h | 13.62 h | 94.07 % (no) |
-| Ultimos 14 dias | 2026-12-08 18:17 a 2026-12-22 11:46 | 30/30 (100.0 %) | 900/900 (100.0 %) | 0 | no definido (0 fallas) | no definido (0 fallas) | 100.0 % (si) |
+| Periodo completo | 2026-11-11 22:34 a 2026-12-22 19:28 | 75/85 (88.2 %) | 2190/2521 (86.9 %) | 4 | 217.9 h | 27.28 h | 88.88 % (no) |
+| Desde la correccion (14-nov) | 2026-11-14 05:13 a 2026-12-22 19:28 | 75/79 (94.9 %) | 2190/2201 (99.5 %) | 4 | 217.9 h | 13.62 h | 94.12 % (no) |
+| Ultimos 14 dias | 2026-12-09 07:45 a 2026-12-22 19:28 | 30/30 (100.0 %) | 900/900 (100.0 %) | 0 | no definido (0 fallas) | no definido (0 fallas) | 100.0 % (si) |
 | Antes de la entrega E1 (hasta 13-nov 17:59) | 2026-11-11 22:34 a 2026-11-13 19:39 | 0/6 (0.0 %) | 0/320 (0.0 %) | 1 | 0.0 h | 45.08 h | 0.0 % (no) |
 
 Episodios de falla en el periodo completo:
@@ -26,10 +26,10 @@ Episodios de falla en el periodo completo:
 - 2026-12-02 02:18 -> 2026-12-03 07:11: 28.88 h
 
 Programacion: el cron pide una corrida cada 6 h
-(160 horarios desde la primera corrida incremental), pero GitHub ejecuto
-80 corridas incrementales: GitHub Actions no garantiza las ejecuciones
+(162 horarios desde la primera corrida incremental), pero GitHub ejecuto
+81 corridas incrementales: GitHub Actions no garantiza las ejecuciones
 programadas y omite o retrasa algunas cuando tiene alta demanda.
-Desde la correccion: 73 corridas incrementales exitosas de
-153 horarios del cron
+Desde la correccion: 74 corridas incrementales exitosas de
+155 horarios del cron
 (47.7 %).
 Todas las corridas que GitHub si ejecuto desde entonces terminaron bien; las faltantes nunca se iniciaron.
