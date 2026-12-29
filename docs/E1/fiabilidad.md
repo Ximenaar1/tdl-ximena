@@ -14,9 +14,9 @@ Horas en UTC. Meta (objetivo 1 de E0): disponibilidad >= 95 %.
 ## Resultados
 | Periodo | Ventana (UTC) | Corridas exitosas | Peticiones ok | Fallas | MTBF | MTTR | Disponibilidad (cumple meta) |
 |---|---|---|---|---|---|---|---|
-| Periodo completo | 2026-11-11 22:34 a 2026-12-29 12:47 | 94/104 (90.4 %) | 2760/3091 (89.3 %) | 4 | 258.3 h | 27.28 h | 90.45 % (no) |
-| Desde la correccion (14-nov) | 2026-11-14 05:13 a 2026-12-29 12:47 | 94/98 (95.9 %) | 2760/2771 (99.6 %) | 4 | 258.3 h | 13.62 h | 94.99 % (no) |
-| Ultimos 14 dias | 2026-12-16 04:25 a 2026-12-29 12:47 | 39/39 (100.0 %) | 1170/1170 (100.0 %) | 0 | no definido (0 fallas) | no definido (0 fallas) | 100.0 % (si) |
+| Periodo completo | 2026-11-11 22:34 a 2026-12-29 20:52 | 95/105 (90.5 %) | 2790/3121 (89.4 %) | 4 | 260.3 h | 27.28 h | 90.51 % (no) |
+| Desde la correccion (14-nov) | 2026-11-14 05:13 a 2026-12-29 20:52 | 95/99 (96.0 %) | 2790/2801 (99.6 %) | 4 | 260.3 h | 13.62 h | 95.03 % (si) |
+| Ultimos 14 dias | 2026-12-16 04:25 a 2026-12-29 20:52 | 40/40 (100.0 %) | 1200/1200 (100.0 %) | 0 | no definido (0 fallas) | no definido (0 fallas) | 100.0 % (si) |
 | Antes de la entrega E1 (hasta 13-nov 17:59) | 2026-11-11 22:34 a 2026-11-13 19:39 | 0/6 (0.0 %) | 0/320 (0.0 %) | 1 | 0.0 h | 45.08 h | 0.0 % (no) |
 
 Episodios de falla en el periodo completo:
@@ -26,10 +26,10 @@ Episodios de falla en el periodo completo:
 - 2026-12-02 02:18 -> 2026-12-03 07:11: 28.88 h
 
 Programacion: el cron pide una corrida cada 6 h
-(189 horarios desde la primera corrida incremental), pero GitHub ejecuto
-100 corridas incrementales: GitHub Actions no garantiza las ejecuciones
+(190 horarios desde la primera corrida incremental), pero GitHub ejecuto
+101 corridas incrementales: GitHub Actions no garantiza las ejecuciones
 programadas y omite o retrasa algunas cuando tiene alta demanda.
-Desde la correccion: 93 corridas incrementales exitosas de
-182 horarios del cron
-(51.1 %).
+Desde la correccion: 94 corridas incrementales exitosas de
+183 horarios del cron
+(51.4 %).
 Todas las corridas que GitHub si ejecuto desde entonces terminaron bien; las faltantes nunca se iniciaron.
